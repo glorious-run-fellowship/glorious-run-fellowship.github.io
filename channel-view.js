@@ -27,7 +27,13 @@ export function mountChannel(host){
  bar.className='channel-bar';form.className='channel-bar';grid.className='channel-grid';tip.className='channel-note';player.className='church-player';
  tip.hidden=true;player.hidden=true;search.type='search';search.maxLength=100;alerts.type='button';alerts.setAttribute('aria-expanded','false');
  more.type='button';more.hidden=true;
- bar.append(channel,alerts);tip.append(note,tipLink);form.append(search,filter,status);host.append(title,bar,tip,tabs,form,player,grid,more);
+ const siteHeader=document.querySelector('header#home'),topNav=siteHeader?.querySelector('nav');
+ alerts.textContent='🔔';alerts.setAttribute('aria-controls','youtube-live-notice');tip.id='youtube-live-notice';
+ if(topNav){
+  Object.assign(alerts.style,{display:'inline-grid',placeItems:'center',minWidth:'44px',minHeight:'44px',border:'0',borderRadius:'50%',background:'transparent',color:'inherit',cursor:'pointer',padding:'0',lineHeight:'1'});
+  topNav.append(alerts);tip.classList.add('wrap');siteHeader.append(tip);
+ }
+ bar.append(channel);if(!topNav)bar.append(alerts);tip.append(note,tipLink);form.append(search,filter,status);host.append(title,bar);if(!topNav)host.append(tip);host.append(tabs,form,player,grid,more);
  let all=[],page=12,l=labels.en,language='en',category='regular';
  const render=(append=false)=>{
   const q=search.value.trim().toLocaleLowerCase(),k=filter.value||'all';
@@ -70,12 +76,12 @@ export function mountChannel(host){
   const curatedIDs=new Set(curated.map(v=>v.id));
   const channelVideos=settings.hideChannel===true?[]:allowedVideos(settings).filter(v=>!curatedIDs.has(v.id));
   all=[...curated,...channelVideos];host.hidden=settings.hideChannel===true&&!curated.length;
-  bar.hidden=settings.hideChannel===true;if(bar.hidden)tip.hidden=true;
+  bar.hidden=settings.hideChannel===true;if(topNav)alerts.style.display=bar.hidden?'none':'inline-grid';if(bar.hidden){tip.hidden=true;alerts.setAttribute('aria-expanded','false');}
   const labelsForCategory=categories[language]||categories.en;
   regular.textContent=labelsForCategory[0];testimony.textContent=labelsForCategory[1];
   tabs.setAttribute('aria-label',l[0]);press();
   if(host.hidden){player.replaceChildren();player.hidden=true;return;}
-  title.textContent=l[0];channel.textContent=l[9];alerts.textContent='🔔 '+l[10];note.textContent=notes[language]||notes.en;
+  title.textContent=l[0];channel.textContent=l[9];alerts.title=l[10];alerts.setAttribute('aria-label',l[10]);note.textContent=notes[language]||notes.en;
   tipLink.textContent=l[9];search.placeholder=l[1];search.setAttribute('aria-label',l[1]);filter.setAttribute('aria-label',l[2]);more.textContent=l[7];
   const previous=filter.value||'all';filter.replaceChildren(new Option(l[2],'all'),new Option(l[3],'upload'),new Option(l[4],'replay'));filter.value=previous;
   render();
