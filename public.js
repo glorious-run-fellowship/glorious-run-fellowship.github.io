@@ -1,0 +1,44 @@
+import {readStage} from './backend.js';
+import {mountChannel} from './channel-view.js';
+import {allowedVideos,channelLogo} from './church-channel.js';
+import {loadDoc,httpsUrl,youtubeID,color,contrasting,mapsLink} from './model.js';
+let doc=loadDoc(null);
+const q=x=>document.querySelector(x), language=q('#language');
+const root=document.documentElement;
+const channelHost=document.createElement('div');channelHost.className='channel-library';q('#videos').append(channelHost);const renderChannel=mountChannel(channelHost);
+function render(){
+ const s=doc.settings;
+ if(s.church){document.title=s.church;q('h1').textContent=s.church;}
+ if(s.hours)q('[data-i=times]').textContent=s.hours;
+ if(s.welcome[language.value])q('[data-i=intro]').textContent=s.welcome[language.value];
+ const replace=(selector,value)=>{const n=q(selector);if(n)n.textContent=value||'';};
+ replace('.brand small',s.subtitle);
+ const address=q('address');address.replaceChildren();
+ if(s.venue){const name=document.createElement('strong');name.textContent=s.venue;address.append(name,document.createElement('br'));}
+ address.append(document.createTextNode(s.address));
+ const directions=q('#directions-link'),mapHref=mapsLink(s.mapUrl);if(directions){directions.hidden=!mapHref;if(mapHref)directions.href=mapHref;directions.textContent=({en:'Get directions on Google Maps',kn:'Google Maps ನಲ್ಲಿ ದಾರಿ ನೋಡಿ',ml:'Google Maps-ൽ വഴി കാണുക',ta:'Google Maps-ல் வழியைப் பாருங்கள்',te:'Google Mapsలో దారి చూడండి',hi:'Google Maps पर रास्ता देखें'})[language.value]||'Get directions on Google Maps';}
+ const hex=color(s.primary,'#152438'),accent=color(s.accent,'#f0d1a0');
+ root.style.setProperty('--site-primary',hex);root.style.setProperty('--site-primary-ink',contrasting(hex));
+ root.style.setProperty('--accent',accent);root.style.setProperty('--accent-ink',contrasting(accent));
+ const logo=q('.mark'),src=httpsUrl(s.logo)||channelLogo;
+ const heroLogo=q('.hero-logo');if(heroLogo){if(heroLogo.getAttribute('src')!==src)heroLogo.src=src;heroLogo.referrerPolicy='no-referrer';}
+ if(src){const im=document.createElement('img');im.alt='';im.width=42;im.height=42;im.referrerPolicy='no-referrer';im.src=src;logo.replaceChildren(im);}else logo.textContent='R';
+ for(const type of ['post']){
+   const section=q(type==='video'?'#videos':'#posts');
+   section.querySelectorAll('.dynamic-entry').forEach(n=>n.remove());
+   const entries=doc.entries.filter(e=>e.type===type&&e.visible&&e.lang===language.value&&(type!=='video'||youtubeID(e.video)));
+   section.querySelector('p').hidden=entries.length>0||(type==='video'&&allowedVideos(s).length>0);
+   for(const e of entries){const card=document.createElement('article');card.className='dynamic-entry';const t=document.createElement('h3');t.textContent=e.title;card.append(t);
+   if(e.body){const body=document.createElement('p');body.textContent=e.body;card.append(body);}
+   section.append(card);}
+ }
+ const curated=doc.entries.filter(v=>v.type==='video'&&v.visible&&v.lang===language.value&&youtubeID(v.video)).map(v=>({id:youtubeID(v.video),title:v.title,body:v.body,kind:'curated',category:v.category}));
+ const videosPlaceholder=q('#videos > p');if(videosPlaceholder)videosPlaceholder.hidden=curated.length>0||s.hideChannel!==true;
+ renderChannel(s,language.value,curated);
+}
+(function setup(){
+ const tags=q('main').querySelectorAll('.tag');tags.forEach(t=>t.hidden=true);
+ language.addEventListener('change',render);
+})();
+render();
+void readStage('published').then(data=>{if(data){doc=loadDoc(data);render();}}).catch(()=>{});

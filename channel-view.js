@@ -1,0 +1,83 @@
+import {allowedVideos,channelURL,watchURL} from './church-channel.js';
+const labels={
+ en:['Church YouTube library','Search video titles','All videos','Uploads','Live replays','Watch here','Watch on YouTube','Show more','No matching videos','Visit church channel','YouTube live alerts'],
+ kn:['ಚರ್ಚ್‌ನ YouTube ವಿಡಿಯೋಗಳು','ವಿಡಿಯೋ ಶೀರ್ಷಿಕೆ ಹುಡುಕಿ','ಎಲ್ಲ ವಿಡಿಯೋಗಳು','ಅಪ್‌ಲೋಡ್‌ಗಳು','ಲೈವ್ ಮರುಪ್ರಸಾರಗಳು','ಇಲ್ಲೇ ನೋಡಿ','YouTubeನಲ್ಲಿ ನೋಡಿ','ಇನ್ನಷ್ಟು ನೋಡಿ','ಹೊಂದುವ ವಿಡಿಯೋ ಸಿಗಲಿಲ್ಲ','ಚರ್ಚ್ ಚಾನೆಲ್ ನೋಡಿ','YouTube ಲೈವ್ ಸೂಚನೆಗಳು'],
+ ml:['സഭയുടെ YouTube വീഡിയോകൾ','വീഡിയോ തലക്കെട്ട് തിരയുക','എല്ലാ വീഡിയോകളും','അപ്‌ലോഡുകൾ','തത്സമയ പുനഃപ്രക്ഷേപണങ്ങൾ','ഇവിടെ കാണുക','YouTube-ൽ കാണുക','കൂടുതൽ കാണുക','വീഡിയോകൾ കണ്ടെത്തിയില്ല','സഭയുടെ ചാനൽ കാണുക','YouTube തത്സമയ അറിയിപ്പുകൾ'],
+ ta:['சபையின் YouTube காணொளிகள்','காணொளி தலைப்பைத் தேடுங்கள்','எல்லா காணொளிகளும்','பதிவேற்றங்கள்','நேரலை மறுபதிவுகள்','இங்கே பாருங்கள்','YouTube-ல் பாருங்கள்','மேலும் காண்க','பொருத்தமான காணொளிகள் இல்லை','சபை சேனலைப் பாருங்கள்','YouTube நேரலை அறிவிப்புகள்'],
+ te:['చర్చి YouTube వీడియోలు','వీడియో శీర్షికలను వెతకండి','అన్ని వీడియోలు','అప్‌లోడ్‌లు','లైవ్ రీప్లేలు','ఇక్కడ చూడండి','YouTubeలో చూడండి','మరిన్ని చూడండి','సరిపోయే వీడియోలు లేవు','చర్చి ఛానల్ చూడండి','YouTube లైవ్ నోటిఫికేషన్లు'],
+ hi:['चर्च की YouTube वीडियो लाइब्रेरी','वीडियो शीर्षक खोजें','सभी वीडियो','अपलोड','लाइव रीप्ले','यहाँ देखें','YouTube पर देखें','और देखें','कोई वीडियो नहीं मिला','चर्च का चैनल देखें','YouTube लाइव सूचनाएँ'],
+};
+const categories={
+ en:['Regular Videos','Testimony Videos','No testimony videos yet.'],
+ kn:['ಸಾಮಾನ್ಯ ವಿಡಿಯೋಗಳು','ಸಾಕ್ಷ್ಯದ ವಿಡಿಯೋಗಳು','ಇನ್ನೂ ಸಾಕ್ಷ್ಯದ ವಿಡಿಯೋಗಳಿಲ್ಲ.'],
+ ml:['സാധാരണ വീഡിയോകൾ','സാക്ഷ്യ വീഡിയോകൾ','ഇതുവരെ സാക്ഷ്യ വീഡിയോകളില്ല.'],
+ ta:['வழக்கமான காணொளிகள்','சாட்சி காணொளிகள்','சாட்சி காணொளிகள் இன்னும் இல்லை.'],
+ te:['సాధారణ వీడియోలు','సాక్ష్య వీడియోలు','ఇంకా సాక్ష్య వీడియోలు లేవు.'],
+ hi:['सामान्य वीडियो','गवाही के वीडियो','अभी गवाही के वीडियो नहीं हैं।'],
+};
+const notes={en:'On YouTube, subscribe and choose the bell → All. This website does not send its own alerts yet.',kn:'YouTubeನಲ್ಲಿ Subscribe ಒತ್ತಿ, ಬೆಲ್‌ನಲ್ಲಿ All ಆಯ್ಕೆ ಮಾಡಿ. ಈ ವೆಬ್‌ಸೈಟ್ ಇನ್ನೂ ಪ್ರತ್ಯೇಕವಾಗಿ ಸೂಚನೆಗಳನ್ನು ಕಳಿಸುವುದಿಲ್ಲ.',ml:'YouTube-ൽ സബ്‌സ്‌ക്രൈബ് ചെയ്ത് ബെൽ → All തിരഞ്ഞെടുക്കുക. ഈ സൈറ്റ് ഇതുവരെ അറിയിപ്പുകൾ അയയ്ക്കുന്നില്ല.',ta:'YouTube-ல் Subscribe செய்து பெல் → All என்பதைத் தேர்ந்தெடுங்கள். இந்தத் தளம் இன்னும் அறிவிப்புகளை அனுப்புவதில்லை.',te:'YouTubeలో Subscribe చేసి బెల్ → All ఎంచుకోండి. ఈ వెబ్‌సైట్ ఇంకా తనంతట తానే నోటిఫికేషన్లు పంపదు.',hi:'YouTube पर Subscribe करें और घंटी में All चुनें। यह वेबसाइट अभी खुद सूचनाएँ नहीं भेजती।'};
+const el=(tag,text)=>{const a=document.createElement(tag);if(text)a.textContent=text;return a;};
+const ytLink=(href,text)=>{const a=el('a',text);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;};
+export function mountChannel(host){
+ const title=el('h3'),bar=el('div'),form=el('div'),search=el('input'),filter=el('select'),note=el('p'),grid=el('div'),more=el('button'),channel=ytLink(channelURL,''),alerts=el('button'),tip=el('p'),tipLink=ytLink(channelURL,'YouTube'),player=el('div');
+ const tabs=el('div'),regular=el('button'),testimony=el('button');
+ tabs.className='channel-bar video-categories';tabs.setAttribute('role','group');tabs.append(regular,testimony);
+ regular.type=testimony.type='button';
+ const status=el('span');status.setAttribute('role','status');
+ bar.className='channel-bar';form.className='channel-bar';grid.className='channel-grid';tip.className='channel-note';player.className='church-player';
+ tip.hidden=true;player.hidden=true;search.type='search';search.maxLength=100;alerts.type='button';alerts.setAttribute('aria-expanded','false');
+ more.type='button';more.hidden=true;
+ bar.append(channel,alerts);tip.append(note,tipLink);form.append(search,filter,status);host.append(title,bar,tip,tabs,form,player,grid,more);
+ let all=[],page=12,l=labels.en,language='en',category='regular';
+ const render=(append=false)=>{
+  const q=search.value.trim().toLocaleLowerCase(),k=filter.value||'all';
+  const group=all.filter(v=>(v.category==='testimony'?'testimony':'regular')===category);
+  const matches=group.filter(v=>(k==='all'||k===v.kind)&&(!q||v.title.toLocaleLowerCase().includes(q)));
+  const start=append?grid.children.length:0;if(!append)grid.replaceChildren();
+  status.textContent=matches.length+' / '+group.length;
+  if(!matches.length){grid.append(el('p',category==='testimony'&&!group.length?(categories[language]||categories.en)[2]:l[8]));more.hidden=true;return;}
+  for(const v of matches.slice(start,page)){
+   const tile=el('article'),h=el('h4',v.title),badge=el('small',v.kind==='upload'?l[3]:l[4]),actions=el('div'),play=el('button'),img=el('img'),marker=el('span','▶');play.type='button';actions.className='channel-bar';play.className='video-thumb';marker.className='video-play';marker.setAttribute('aria-hidden','true');
+   img.alt='';img.width=320;img.height=180;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+   const thumb='https://i.ytimg.com/vi/'+encodeURIComponent(v.id)+'/';
+   img.addEventListener('error',()=>{if(img.src.endsWith('/mqdefault.jpg'))img.src=thumb+'hqdefault.jpg';else if(img.src.endsWith('/hqdefault.jpg'))img.hidden=true;});
+   img.src=thumb+'mqdefault.jpg';play.append(img,marker);
+   play.setAttribute('aria-label',l[5]+': '+v.title);
+   play.onclick=()=>{
+    const heading=el('h4',v.title),tools=el('div');
+    tools.className='player-actions';
+    tools.append(ytLink(watchURL(v.id),l[6]));
+     const frame=el('iframe');frame.title=v.title;
+     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+     frame.referrerPolicy='strict-origin-when-cross-origin';
+     const params=new URLSearchParams({autoplay:'1',playsinline:'1',controls:'1',origin:location.origin});
+     frame.src='https://www.youtube.com/embed/'+encodeURIComponent(v.id)+'?'+params;
+    player.replaceChildren(heading,frame,tools);
+    player.hidden=false;heading.tabIndex=-1;heading.focus();player.scrollIntoView({block:'nearest'});
+   };
+   actions.append(ytLink(watchURL(v.id),l[6]));tile.append(play);if(v.kind!=='curated')tile.append(badge);tile.append(h);if(v.body)tile.append(el('p',v.body));tile.append(actions);grid.append(tile);
+  }
+  more.hidden=page>=matches.length;
+ };
+ search.addEventListener('input',()=>{page=12;render();});filter.addEventListener('change',()=>{page=12;render();});
+ more.onclick=()=>{page+=12;render(true);};
+ alerts.onclick=()=>{tip.hidden=!tip.hidden;alerts.setAttribute('aria-expanded',String(!tip.hidden));};
+ const press=()=>{regular.setAttribute('aria-pressed',String(category==='regular'));testimony.setAttribute('aria-pressed',String(category==='testimony'));};
+ function changeCategory(value){if(category!==value){category=value;filter.value='all';page=12;player.replaceChildren();player.hidden=true;press();render();}}
+ regular.onclick=()=>changeCategory('regular');testimony.onclick=()=>changeCategory('testimony');
+ return(settings,lang,curated=[])=>{
+  l=labels[lang]||labels.en;language=lang;
+  const curatedIDs=new Set(curated.map(v=>v.id));
+  const channelVideos=settings.hideChannel===true?[]:allowedVideos(settings).filter(v=>!curatedIDs.has(v.id));
+  all=[...curated,...channelVideos];host.hidden=settings.hideChannel===true&&!curated.length;
+  bar.hidden=settings.hideChannel===true;if(bar.hidden)tip.hidden=true;
+  const labelsForCategory=categories[language]||categories.en;
+  regular.textContent=labelsForCategory[0];testimony.textContent=labelsForCategory[1];
+  tabs.setAttribute('aria-label',l[0]);press();
+  if(host.hidden){player.replaceChildren();player.hidden=true;return;}
+  title.textContent=l[0];channel.textContent=l[9];alerts.textContent='🔔 '+l[10];note.textContent=notes[language]||notes.en;
+  tipLink.textContent=l[9];search.placeholder=l[1];search.setAttribute('aria-label',l[1]);filter.setAttribute('aria-label',l[2]);more.textContent=l[7];
+  const previous=filter.value||'all';filter.replaceChildren(new Option(l[2],'all'),new Option(l[3],'upload'),new Option(l[4],'replay'));filter.value=previous;
+  render();
+ };
+}
