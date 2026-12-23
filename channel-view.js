@@ -15,11 +15,12 @@ const categories={
  te:['సాధారణ వీడియోలు','సాక్ష్య వీడియోలు','ఇంకా సాక్ష్య వీడియోలు లేవు.'],
  hi:['सामान्य वीडियो','गवाही के वीडियो','अभी गवाही के वीडियो नहीं हैं।'],
 };
-const notes={en:'On YouTube, subscribe and choose the bell → All. This website does not send its own alerts yet.',kn:'YouTubeನಲ್ಲಿ Subscribe ಒತ್ತಿ, ಬೆಲ್‌ನಲ್ಲಿ All ಆಯ್ಕೆ ಮಾಡಿ. ಈ ವೆಬ್‌ಸೈಟ್ ಇನ್ನೂ ಪ್ರತ್ಯೇಕವಾಗಿ ಸೂಚನೆಗಳನ್ನು ಕಳಿಸುವುದಿಲ್ಲ.',ml:'YouTube-ൽ സബ്‌സ്‌ക്രൈബ് ചെയ്ത് ബെൽ → All തിരഞ്ഞെടുക്കുക. ഈ സൈറ്റ് ഇതുവരെ അറിയിപ്പുകൾ അയയ്ക്കുന്നില്ല.',ta:'YouTube-ல் Subscribe செய்து பெல் → All என்பதைத் தேர்ந்தெடுங்கள். இந்தத் தளம் இன்னும் அறிவிப்புகளை அனுப்புவதில்லை.',te:'YouTubeలో Subscribe చేసి బెల్ → All ఎంచుకోండి. ఈ వెబ్‌సైట్ ఇంకా తనంతట తానే నోటిఫికేషన్లు పంపదు.',hi:'YouTube पर Subscribe करें और घंटी में All चुनें। यह वेबसाइट अभी खुद सूचनाएँ नहीं भेजती।'};
+const notes={"en":"Phone notifications for website updates are not available yet.","kn":"ವೆಬ್‌ಸೈಟ್ ಬದಲಾವಣೆಗಳಿಗೆ ಫೋನ್ ಸೂಚನೆಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.","ml":"വെബ്‌സൈറ്റ് അപ്‌ഡേറ്റുകൾക്കുള്ള ഫോൺ അറിയിപ്പുകൾ ഇതുവരെ ലഭ്യമല്ല.","ta":"இணையதளப் புதுப்பிப்புகளுக்கான தொலைபேசி அறிவிப்புகள் இப்போது கிடைக்கவில்லை.","te":"వెబ్‌సైట్ అప్‌డేట్లకు ఫోన్ నోటిఫికేషన్లు ఇంకా అందుబాటులో లేవు.","hi":"वेबसाइट अपडेट के फ़ोन नोटिफ़िकेशन अभी उपलब्ध नहीं हैं।"};
+const alertNames={"en":"Website updates","kn":"ವೆಬ್‌ಸೈಟ್ ಸೂಚನೆಗಳು","ml":"വെബ്‌സൈറ്റ് അറിയിപ്പുകൾ","ta":"இணையதள அறிவிப்புகள்","te":"వెబ్‌సైట్ నోటిఫికేషన్లు","hi":"वेबसाइट सूचनाएँ"};
 const el=(tag,text)=>{const a=document.createElement(tag);if(text)a.textContent=text;return a;};
 const ytLink=(href,text)=>{const a=el('a',text);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;};
 export function mountChannel(host){
- const title=el('h3'),bar=el('div'),form=el('div'),search=el('input'),filter=el('select'),note=el('p'),grid=el('div'),more=el('button'),channel=ytLink(channelURL,''),alerts=el('button'),tip=el('p'),tipLink=ytLink(channelURL,'YouTube'),player=el('div');
+ const title=el('h3'),bar=el('div'),form=el('div'),search=el('input'),filter=el('select'),note=el('p'),grid=el('div'),more=el('button'),channel=ytLink(channelURL,''),alerts=el('button'),tip=el('p'),player=el('div');
  const tabs=el('div'),regular=el('button'),testimony=el('button');
  tabs.className='channel-bar video-categories';tabs.setAttribute('role','group');tabs.append(regular,testimony);
  regular.type=testimony.type='button';
@@ -28,12 +29,12 @@ export function mountChannel(host){
  tip.hidden=true;player.hidden=true;search.type='search';search.maxLength=100;alerts.type='button';alerts.setAttribute('aria-expanded','false');
  more.type='button';more.hidden=true;
  const siteHeader=document.querySelector('header#home'),topNav=siteHeader?.querySelector('nav');
- alerts.textContent='🔔';alerts.setAttribute('aria-controls','youtube-live-notice');tip.id='youtube-live-notice';
+ alerts.textContent='🔔';alerts.setAttribute('aria-controls','website-update-notice');tip.id='website-update-notice';
  if(topNav){
   Object.assign(alerts.style,{display:'inline-grid',placeItems:'center',minWidth:'44px',minHeight:'44px',border:'0',borderRadius:'50%',background:'transparent',color:'inherit',cursor:'pointer',padding:'0',lineHeight:'1'});
   topNav.append(alerts);tip.classList.add('wrap');siteHeader.append(tip);
  }
- bar.append(channel);if(!topNav)bar.append(alerts);tip.append(note,tipLink);form.append(search,filter,status);host.append(title,bar);if(!topNav)host.append(tip);host.append(tabs,form,player,grid,more);
+ bar.append(channel);if(!topNav)bar.append(alerts);tip.append(note);form.append(search,filter,status);host.append(title,bar);if(!topNav)host.append(tip);host.append(tabs,form,player,grid,more);
  let all=[],page=12,l=labels.en,language='en',category='regular';
  const render=(append=false)=>{
   const q=search.value.trim().toLocaleLowerCase(),k=filter.value||'all';
@@ -81,8 +82,8 @@ export function mountChannel(host){
   regular.textContent=labelsForCategory[0];testimony.textContent=labelsForCategory[1];
   tabs.setAttribute('aria-label',l[0]);press();
   if(host.hidden){player.replaceChildren();player.hidden=true;return;}
-  title.textContent=l[0];channel.textContent=l[9];alerts.title=l[10];alerts.setAttribute('aria-label',l[10]);note.textContent=notes[language]||notes.en;
-  tipLink.textContent=l[9];search.placeholder=l[1];search.setAttribute('aria-label',l[1]);filter.setAttribute('aria-label',l[2]);more.textContent=l[7];
+  title.textContent=l[0];channel.textContent=l[9];alerts.title=alertNames[language]||alertNames.en;alerts.setAttribute('aria-label',alerts.title);note.textContent=notes[language]||notes.en;
+  search.placeholder=l[1];search.setAttribute('aria-label',l[1]);filter.setAttribute('aria-label',l[2]);more.textContent=l[7];
   const previous=filter.value||'all';filter.replaceChildren(new Option(l[2],'all'),new Option(l[3],'upload'),new Option(l[4],'replay'));filter.value=previous;
   render();
  };
