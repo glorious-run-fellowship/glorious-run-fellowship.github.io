@@ -101,7 +101,132 @@ header{position:relative;z-index:5;background:#fffdf9;border-bottom:1px solid #e
 }
 @media(min-width:500px) and (max-width:680px){.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><link rel="stylesheet" href="./theme.css"></head><body><header id="home"><div class="top wrap"><a class="brand" href="#home"><span class="mark" aria-hidden="true">R</span><span>RUN Fellowship<small>Revival Unto Nation</small></span></a><nav aria-label="Main navigation"><a href="#videos" data-i="videos">Videos</a><a href="#posts" data-i="posts">Posts</a><a href="#visit" data-i="visit">Visit</a><a href="./ask.html" id="ask-guide">Ask the church</a></nav><select id="language" aria-label="Website language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="ml">മലയാളം</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></div></header><main><section class="hero"><svg class="arch" viewBox="0 0 380 430" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#e8c796" stop-opacity=".25"/><stop offset="1" stop-color="#e8c796" stop-opacity=".75"/></linearGradient></defs><path d="M32 405V190C32 100 98 40 190 12c92 28 158 88 158 178v215M66 405V193c0-71 52-121 124-146 72 25 124 75 124 146v212M105 405V207c0-58 40-94 85-115 45 21 85 57 85 115v198M190 172v135m-52-84h104M24 410h332" fill="none" stroke="url(#g)" stroke-width="2"/></svg><div class="wrap"><img class="hero-logo" src="./run-fellowship-logo.jpg" width="104" height="104" alt="" decoding="async"><div class="eyebrow" data-i="place">Madanayakahalli · Bengaluru</div><h1>Glorious RUN<br>Fellowship Church</h1><a class="button" href="#visit" data-i="visit">Visit</a><a class="button quiet" href="#videos" data-i="videos">Videos</a></div></section><div class="grid wrap main-content-grid"><section class="pane" id="videos"><h2 data-i="videos">Videos</h2><p data-i="videoempty">Approved worship and sermon videos will appear here.</p></section><section class="pane" id="posts"><h2 data-i="posts">Posts</h2><p data-i="postempty">Church news and announcements will appear here.</p><p id="example" hidden aria-live="polite"></p></section></div><section id="visit" class="visit"><div class="wrap"><h2 data-i="visit">Visit</h2><address class="address"><strong>Glorious Revival Center</strong><br>1st Cross Rd, Indraprastha Layout, Madanayakahalli, Madanayakanahalli, Karnataka 562162, India</address><a class="directions-link" id="directions-link" href="https://maps.app.goo.gl/NMbTM8tBLpGJKJ1v6" target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a><p class="hint" data-i="times">Worship times are yet to be confirmed.</p><div class="pastor-contact" style="width:fit-content;max-width:100%;margin-inline-start:auto;text-align:right;font-size:.875rem;line-height:1.55"><strong>Contact for more details</strong><br>Pastor: <a href="tel:+918123994669"><bdi>+91 81239 94669</bdi></a><br><a id="pastor-call" href="tel:+918123994669" style="display:inline-flex;align-items:center;min-height:44px;font-weight:650">Call for prayer request</a></div></div></section><section id="prayer-info" class="wrap"><div class="prayer-demo"><h2 id="prayer-title">Request prayer</h2><p id="prayer-note">Online prayer requests are not available yet.</p></div></section></main><footer><div class="wrap"><strong class="footer-church-name">Glorious RUN Fellowship Church</strong><small class="site-credit"><span class="footer-copyright">© 2026 steve Creations. All rights reserved.</span><span>Designed &amp; developed by Stephen</span></small></div></footer><script>
+</style><link rel="stylesheet" href="./theme.css"><style id="public-home-v2">/* RUN public homepage: editorial hero and a more legible video catalogue. */
+:root{--frame:#dfd7c8;--nav-surface:#fffdf9;--catalogue-ink:#173047}
+html[data-custom-theme]{--nav-surface:var(--theme-surface);--catalogue-ink:var(--theme-surface-ink);--frame:color-mix(in srgb,var(--theme-surface-ink) 20%,var(--theme-surface))}
+header#home{box-shadow:0 1px 10px #1024370d}
+.top{min-height:76px;gap:8px 18px}
+.top .mark,.top .mark img{width:43px;height:43px}
+.top nav a{font-weight:720}
+.top nav a:hover{color:inherit}
+.top select{background-color:var(--nav-surface);color:var(--catalogue-ink)}
+.hero{overflow:clip}
+.hero::before{opacity:.6;mask-image:linear-gradient(100deg,transparent 42%,#000 94%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 77% 52%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 58%);pointer-events:none}
+.hero .hero-layout{position:relative;display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);align-items:center;gap:clamp(16px,6vw,80px);padding-block:clamp(40px,6.4vw,85px)}
+.hero-copy{position:relative;z-index:2;min-width:0}
+.hero h1{max-width:15ch;font-size:clamp(2.35rem,6.5vw,5.7rem);margin:.24em 0 .47em;line-height:.99;letter-spacing:-.048em}
+.hero .eyebrow{background:transparent;border-color:color-mix(in srgb,currentColor 36%,transparent);font-size:.76rem}
+.hero .quiet:hover{background:#ffffff19}
+.hero-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-links .quiet{margin:0}
+.hero .hero-emblem{position:relative;isolation:isolate;aspect-ratio:1.04;max-width:375px;width:100%;justify-self:center;display:grid;place-items:center;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:49% 49% 15% 15% / 55% 55% 15% 15%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 11%,transparent),transparent 72%);overflow:hidden}
+.hero .hero-emblem::after,.hero .hero-emblem::before{content:"";position:absolute;inset:6%;border:1px solid color-mix(in srgb,currentColor 19%,transparent);border-radius:inherit;z-index:-1}
+.hero .hero-emblem::after{inset:12%;border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.hero .arch{position:absolute;inset:0;width:100%;height:100%;opacity:.52;z-index:-1}
+.hero .hero-logo{width:clamp(80px,15vw,154px);margin:0;outline:1px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:7px;box-shadow:0 15px 38px #0004}
+.home-pathways{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block:-16px 0}
+.home-pathways a{display:flex;align-items:center;gap:8px;padding:8px clamp(8px,2vw,17px);min-height:56px;border:1px solid var(--frame);border-radius:12px;background:var(--nav-surface);color:var(--catalogue-ink);text-decoration:none;font-weight:760;line-height:1.18;box-shadow:0 6px 15px #10253010;overflow-wrap:anywhere}
+.home-pathways a svg{width:20px;height:20px;flex:none}
+.home-pathways a::after{content:"›";font-size:1.19rem;margin-inline-start:auto}
+@media(hover:hover){.home-pathways a:hover{border-color:currentColor}.channel-grid article:hover{border-color:color-mix(in srgb,var(--catalogue-ink) 55%,var(--frame))}}
+.grid.main-content-grid{padding-block:clamp(18px,3.1vw,37px)}
+#videos{background:transparent;border:0;box-shadow:none;padding:0}
+#videos>h2{font-size:clamp(2rem,5.2vw,3.5rem);color:var(--catalogue-ink);margin-bottom:8px}
+[data-custom-theme] #videos>h2,[data-custom-theme] #videos .channel-library>h3{color:var(--theme-background-ink)}
+#videos .channel-library{margin:9px 0 0}
+#videos .channel-library>h3{font-size:.83rem;font-weight:720;margin:0;color:var(--catalogue-ink)}
+#videos .channel-library>.channel-bar:first-of-type a{font-size:.79rem;text-underline-offset:3px}
+#videos .channel-library>.channel-bar:first-of-type{margin-top:4px;min-height:28px}
+#videos .video-categories{max-width:none;margin:10px 0 8px;border-color:var(--frame);background:var(--nav-surface)}
+#videos .video-categories button{min-height:44px;color:var(--catalogue-ink)}
+#videos .video-categories button[aria-pressed=true]{color:var(--site-primary-ink,#fff);background:var(--site-primary,#142b42);border-color:transparent}
+#videos .channel-bar:has(input[type=search]):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:center;margin-block:0 13px;padding:6px;border:1px solid var(--frame);background:var(--nav-surface);color:var(--catalogue-ink);border-radius:12px}
+#videos .channel-bar input,#videos .channel-bar select{color:var(--catalogue-ink);background-color:var(--nav-surface);border-color:var(--frame);min-width:0}
+#videos .channel-bar select{padding-inline-end:28px;max-width:180px}
+#videos .channel-bar [role=status]{font-size:.74rem;font-weight:700;white-space:nowrap}
+.channel-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.6vw,17px)}
+.channel-grid article{background:var(--nav-surface);color:var(--catalogue-ink);border-color:var(--frame);border-radius:17px;padding:0 0 10px;overflow:hidden;box-shadow:0 7px 18px #16283a0d}
+.channel-grid article .video-thumb{margin:0 0 9px;border-radius:0}
+.channel-grid article h4,.channel-grid article .channel-bar,.channel-grid article p{padding-inline:11px}
+.channel-grid article p{font-size:.83rem}
+.channel-grid article small{color:inherit;align-self:flex-start;margin-inline:10px;padding:3px 7px;background:color-mix(in srgb,var(--catalogue-ink) 9%,transparent);border-radius:999px;font-size:.67rem;font-weight:720}
+.channel-grid article h4{margin:7px 0 6px;font-size:clamp(.85rem,2vw,1.04rem)}
+.channel-grid article .channel-bar a{color:inherit;font-size:.75rem;text-decoration:none;border-bottom:1px solid currentColor;margin-block:4px}
+.channel-grid article .video-thumb:focus-visible{outline-offset:-4px}
+.channel-grid .video-play{height:clamp(30px,6vw,44px);width:clamp(37px,7vw,57px);background:#14273ae8;border:1px solid #ffffff55}
+.church-player{margin-block:10px 15px}
+@media(max-width:740px){.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){
+ .top{min-height:0;padding-block:9px 5px}
+ .hero .hero-layout{grid-template-columns:minmax(0,1fr);padding-block:34px 38px;gap:0}
+ .hero .hero-emblem{position:absolute;height:auto;width:49%;right:-10%;bottom:4%;opacity:.52}
+ .hero .hero-logo{width:50%;min-width:45px;outline-offset:4px}
+ .hero h1{max-width:13.3ch;font-size:clamp(2.25rem,10vw,4rem)}
+ .hero .eyebrow{font-size:.64rem}
+ .hero-copy{padding-inline-end:12px}
+ .home-pathways{margin-block:-11px 0;gap:5px}
+ .home-pathways a{font-size:.73rem}
+ .home-pathways a svg{width:15px;height:15px}
+ .home-pathways a::after{display:none}
+ #videos .channel-bar:has(input[type=search]):not([hidden]){grid-template-columns:minmax(0,1fr) auto}
+ #videos .channel-bar input{grid-column:1/-1}
+ #videos .channel-bar [role=status]{justify-self:end}
+}
+@media(max-width:370px){.channel-grid{grid-template-columns:1fr}.channel-grid article h4{font-size:.98rem}.home-pathways a{padding-inline:6px}.top nav a{padding-inline:5px}}
+
+/* Shared section rhythm makes the full public site feel like one design. */
+:root{--accent-line:color-mix(in srgb,var(--accent,#e8bb78) 72%,#986836)}
+.hero .hero-emblem{box-shadow:0 0 0 8px #ffffff08,inset 0 -10px 60px #0002}
+.hero .hero-emblem::before{inset:4%;border-width:2px}
+.hero .hero-emblem::after{inset:11%;border-width:1px}
+.hero .arch{opacity:.72}
+.hero .hero-logo{filter:drop-shadow(0 0 18px #e8bb7830)}
+.home-pathways a{position:relative}
+.home-pathways a svg{padding:4px;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--accent) 38%,var(--nav-surface));color:var(--catalogue-ink)}
+.home-pathways a:focus-visible,.footer-nav a:focus-visible{outline-offset:2px}
+#posts{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--frame);box-shadow:0 12px 28px #1625390e}
+#posts h2,#visit h2,#prayer-info h2{font-size:clamp(1.95rem,4.9vw,3.46rem);line-height:1.02}
+.editorial-heading{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.editorial-heading svg{width:37px;height:37px;padding:7px;flex:none;stroke:currentColor;border:1px solid currentColor;border-radius:10px;opacity:.83}
+.editorial-heading h2{margin:0}
+.editorial-heading h2::after{display:none}
+#posts .editorial-heading,#prayer-info .editorial-heading{color:var(--catalogue-ink)}
+#posts>p:not([hidden]){max-width:60ch;margin:10px 0 0;padding-inline-start:13px;border-inline-start:3px solid var(--accent-line)}
+#posts article{margin-top:12px;padding:12px 0 0;border-color:var(--frame)}
+.visit{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 0,#f3dcbf80,transparent 65%),#e8f0ed}
+.visit::before{content:"";position:absolute;width:450px;aspect-ratio:1;inset:auto -120px -235px auto;border:1px solid currentColor;border-radius:50%;box-shadow:0 0 0 25px #686a6416,0 0 0 65px #686a6410,0 0 0 105px #686a640b;opacity:.39;pointer-events:none}
+.visit>.wrap{position:relative}
+.visit .editorial-heading{margin-bottom:18px;color:inherit}
+.visit .editorial-heading h2{color:inherit}
+.visit-panels{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:12px}
+.visit-location,.visit .pastor-contact{min-width:0;padding:clamp(12px,3.1vw,25px);border-radius:17px;border:1px solid var(--frame);background:var(--nav-surface);color:var(--catalogue-ink)}
+.visit-location address{overflow-wrap:anywhere;line-height:1.55}
+.visit-location address strong{display:inline-block;font-size:1.08em;margin-bottom:3px}
+.visit-location .hint{font-size:.84rem;color:inherit;opacity:.86;margin:8px 0 0}
+.visit .pastor-contact{width:auto;margin:0;text-align:start;font-size:.99rem;padding:clamp(12px,3.1vw,25px)}
+.visit .pastor-contact>strong{display:inline-block;font-size:.88rem;letter-spacing:.015em;margin-bottom:8px}
+.visit .pastor-contact a[href^="tel:"]{overflow-wrap:anywhere}
+.visit .pastor-contact #pastor-call{margin-top:9px;padding-inline:12px;border:1px solid currentColor;border-radius:999px;text-decoration:none}
+#prayer-info{padding-block:clamp(16px,3.8vw,36px)}
+#prayer-info .prayer-demo{margin:0;padding:clamp(16px,3.5vw,30px)}
+#prayer-info .prayer-demo p{margin-top:10px}
+footer{position:relative;border-top:3px solid var(--accent-line);padding-block:27px;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 86% -24%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%);pointer-events:none}
+footer .footer-layout{display:grid;position:relative;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:15px;align-items:start}
+footer .footer-brand{min-width:0}
+footer .footer-church-name{font-family:Georgia,serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(1.36rem,4.5vw,2.15rem)}
+footer .footer-brand p{margin:6px 0 0;font-size:.84rem}
+footer .footer-nav{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap;width:auto}
+footer .footer-nav a{display:inline-flex;align-items:center;min-height:40px;padding:5px 10px;color:inherit;border:1px solid currentColor;border-radius:999px;font-size:.8rem}
+footer .site-credit{grid-column:1/-1;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);width:100%}
+@media(max-width:570px){
+ .home-pathways a svg{width:21px;height:21px;padding:2px}
+ .visit-panels,footer .footer-layout{grid-template-columns:1fr}
+ footer .footer-nav{justify-content:flex-start}
+ .editorial-heading svg{width:30px;height:30px;padding:6px}
+}
+</style></head><body><header id="home"><div class="top wrap"><a class="brand" href="#home"><span class="mark" aria-hidden="true">R</span><span>RUN Fellowship<small>Revival Unto Nation</small></span></a><nav aria-label="Main navigation"><a href="#videos" data-i="videos">Videos</a><a href="#posts" data-i="posts">Posts</a><a href="#visit" data-i="visit">Visit</a><a href="./ask.html" id="ask-guide">Ask the church</a></nav><select id="language" aria-label="Website language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="ml">മലയാളം</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></div></header><main><section class="hero"><div class="wrap hero-layout"><div class="hero-copy"><div class="eyebrow" data-i="place">Madanayakahalli · Bengaluru</div><h1>Glorious RUN<br>Fellowship Church</h1><div class="hero-links"><a class="button" href="#visit" data-i="visit">Visit</a><a class="button quiet" href="#videos" data-i="videos">Videos</a></div></div><div class="hero-emblem"><svg class="arch" viewBox="0 0 380 430" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#e8c796" stop-opacity=".25"/><stop offset="1" stop-color="#e8c796" stop-opacity=".75"/></linearGradient></defs><path d="M32 405V190C32 100 98 40 190 12c92 28 158 88 158 178v215M66 405V193c0-71 52-121 124-146 72 25 124 75 124 146v212M105 405V207c0-58 40-94 85-115 45 21 85 57 85 115v198M190 172v135m-52-84h104M24 410h332" fill="none" stroke="url(#g)" stroke-width="2"/></svg><img class="hero-logo" src="./run-fellowship-logo.jpg" width="104" height="104" alt="" decoding="async"></div></div></section><nav class="wrap home-pathways" aria-label="Quick links"><a href="#videos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span data-i="videos">Videos</span></a><a href="#posts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 3h6m-6 3h4"/></svg><span data-i="posts">Posts</span></a><a href="#visit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i="visit">Visit</span></a></nav><div class="grid wrap main-content-grid"><section class="pane" id="videos"><h2 data-i="videos">Videos</h2><p data-i="videoempty">Approved worship and sermon videos will appear here.</p></section><section class="pane" id="posts"><div class="editorial-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 3h6m-6 3h4"/></svg><h2 data-i="posts">Posts</h2></div><p data-i="postempty">Church news and announcements will appear here.</p><p id="example" hidden aria-live="polite"></p></section></div><section id="visit" class="visit"><div class="wrap"><div class="editorial-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.3"/></svg><h2 data-i="visit">Visit</h2></div><div class="visit-panels"><div class="visit-location"><address class="address"><strong>Glorious Revival Center</strong><br>1st Cross Rd, Indraprastha Layout, Madanayakahalli, Madanayakanahalli, Karnataka 562162, India</address><a class="directions-link" id="directions-link" href="https://maps.app.goo.gl/NMbTM8tBLpGJKJ1v6" target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a><p class="hint" data-i="times">Worship times are yet to be confirmed.</p></div><div class="pastor-contact"><strong>Contact for more details</strong><br>Pastor: <a href="tel:+918123994669"><bdi>+91 81239 94669</bdi></a><br><a id="pastor-call" href="tel:+918123994669" style="display:inline-flex;align-items:center;min-height:44px;font-weight:650">Call for prayer request</a></div></div></div></section><section id="prayer-info" class="wrap"><div class="prayer-demo"><div class="editorial-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.7-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.3-8 10-8 10z"/></svg><h2 id="prayer-title">Request prayer</h2></div><p id="prayer-note">Online prayer requests are not available yet.</p></div></section></main><footer><div class="wrap footer-layout"><div class="footer-brand"><strong class="footer-church-name">Glorious RUN Fellowship Church</strong><p data-i="place">Madanayakahalli · Bengaluru</p></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#videos" data-i="videos">Videos</a><a href="#posts" data-i="posts">Posts</a><a href="#visit" data-i="visit">Visit</a></nav><small class="site-credit"><span class="footer-copyright">© 2026 steve Creations. All rights reserved.</span><span>Designed &amp; developed by Stephen</span></small></div></footer><script>
 const keys=['place','intro','videos','posts','visit','preview','videoempty','postempty','times','editor','editorhint','headline','try'];
 const labels={
 en:['Madanayakahalli · Bengaluru','Welcome. Explore worship videos and church updates, or find our address.','Videos','Posts','Visit','Private preview','Approved worship and sermon videos will appear here.','Church news and announcements will appear here.','Worship times are yet to be confirmed.','Try the post editor','Demo only. Nothing is saved or published.','Post title','Preview post'],
