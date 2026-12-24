@@ -240,6 +240,6 @@ te:['మదనాయకనహళ్లి · బెంగళూరు','స్�
 const langSelect=document.querySelector('#language');const askGuide=document.querySelector('#ask-guide');const askLabels={en:'Ask the church',kn:'ಚರ್ಚ್‌ಗೆ ಕೇಳಿ',hi:'चर्च से पूछें',ml:'സഭയോട് ചോദിക്കൂ',ta:'சபையிடம் கேளுங்கள்',te:'చర్చిని అడగండి'};
 function setLang(code){ document.documentElement.lang=code;document.querySelectorAll('[data-i]').forEach(n=>n.textContent=labels[code][keys.indexOf(n.dataset.i)]);askGuide.textContent=askLabels[code];askGuide.href='./ask.html?lang='+encodeURIComponent(code); }
 const initialLang=new URLSearchParams(location.search).get('lang'); if(Object.hasOwn(labels,initialLang)){langSelect.value=initialLang;setLang(initialLang);}langSelect.addEventListener('change',e=>setLang(e.target.value));
-</script><script type="module" src="public.js"></script><script type="module" src="prayer-info.js"></script><script>
+</script><script type="importmap">{"imports":{"./channel-view.js":"./channel-view.js?v=a831aec"}}</script><script type="module" src="public.js"></script><script type="module" src="prayer-info.js"></script><script>
 {const header=document.querySelector('#home');if(header){const close=()=>{const bell=header.querySelector('[aria-controls="website-update-notice"]');if(bell&&bell.getAttribute('aria-expanded')==='true')bell.click();};document.addEventListener('click',event=>{if(!header.contains(event.target))close();});document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});}}
 </script></body></html>
