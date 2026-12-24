@@ -1,0 +1,14 @@
+/* Fallback photo for only the public homepage hero. The owner's inline photo takes precedence. */
+html body .hero {
+  background-color:var(--ml-dark,#172331);
+  background-image:linear-gradient(90deg,#101622ed 0%,#101622cc 32%,#10162278 58%,#1518211f 100%),linear-gradient(0deg,#111722b8,transparent 56%),url('./run-worship-hero.jpg');
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center,center,center 58%;
+}
+@media (max-width:680px) {
+  html body .hero {
+    background-image:linear-gradient(90deg,#101622e8 0%,#101622a8 68%,#11172245 100%),linear-gradient(0deg,#11172291,transparent 56%),url('./run-worship-hero.jpg');
+    background-position:center,center,56% center;
+  }
+}
