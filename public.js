@@ -53,7 +53,8 @@ function render(){
    }
    section.append(card);}
  }
- const curated=doc.entries.filter(v=>v.type==='video'&&v.visible&&v.lang===language.value&&youtubeID(v.video)).map(v=>({id:youtubeID(v.video),title:v.title,body:v.body,kind:'curated',category:v.category}));
+ const stored=v=>/^run-upload:[0-9a-f-]{36}\/[0-9a-f-]{36}\.(mp4|webm)$/.test(v||'');
+ const curated=doc.entries.filter(v=>v.type==='video'&&v.visible&&v.lang===language.value&&(youtubeID(v.video)||stored(v.video))).map(v=>({id:youtubeID(v.video)||v.id,title:v.title,body:v.body,kind:stored(v.video)?'upload':'curated',file:stored(v.video)?v.video:'',category:v.category}));
  const videosPlaceholder=q('#videos > p');if(videosPlaceholder)videosPlaceholder.hidden=curated.length>0||s.hideChannel!==true;
  renderChannel(s,language.value,curated);
 }
