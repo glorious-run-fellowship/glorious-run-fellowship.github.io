@@ -350,7 +350,7 @@ const initialLang=new URLSearchParams(location.search).get('lang'); if(Object.ha
   let playing=!reduce.matches,visible=false;
   const atEnd=()=>row.scrollLeft+row.clientWidth>=row.scrollWidth-3;
   const title=()=>{pause.textContent=(labels[document.documentElement.lang]||labels.en)[playing?0:1];};
-  const stop=()=>{playing=false;title();};
+  const stop=()=>{playing=false;if(free){row.classList.remove('run-gliding');free=false;}title();};
   title();controls.prepend(pause);
   reduce.addEventListener('change',e=>{if(e.matches)stop();});
   document.getElementById('language').addEventListener('change',title);
