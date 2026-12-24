@@ -257,6 +257,47 @@ html body :is(#home,main,footer) :is(button,input[type="button"],input[type="sub
  html body #home .top nav a:hover,
  html body main>.run-quick-strip>nav.home-pathways>a:hover{filter:brightness(1.05)}
 }
+</style><style id="run-gold-refinement">
+/* Editorial foreground only. The homepage photos and section backgrounds stay as published. */
+:root{--run-metal-top:#f8e4b3;--run-metal-mid:#e8c684;--run-metal-edge:#b48a49;--run-metal-dark:#33240f}
+html body :is(#home,main,footer) :is(button:not(.video-thumb),input[type="button"],input[type="submit"],a.button,a.directions-link,#pastor-call,select),
+html body #home .top nav a,
+html body main>.run-quick-strip>nav.home-pathways>a{
+ background:linear-gradient(167deg,var(--run-metal-top) 0%,#f2d69b 36%,var(--run-metal-mid) 70%,#d5ac67 100%)!important;
+ border-color:var(--run-metal-edge)!important;
+ color:var(--run-metal-dark)!important;
+ box-shadow:inset 0 1px 0 #fff5d4,inset 0 -2px 0 #78542128,0 2px 4px #21180b21;
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+html body #home .top nav a{border-radius:8px;padding-inline:8px}
+html body .hero .button,
+html body :is(#visit,#prayer-info) :is(.directions-link,#pastor-call){
+ border-radius:10px;box-shadow:inset 0 1px 0 #fff6db,inset 0 -2px 0 #78542130,0 5px 13px #120c084a
+}
+html body .hero h1{letter-spacing:-.039em;text-shadow:0 3px 25px #0d0e134a}
+html body .hero .eyebrow{border-inline-start:2px solid #d9b373;padding-inline-start:.7rem}
+html body main>.run-quick-strip>nav.home-pathways>a{border-radius:8px;font-weight:690}
+html body main>.run-quick-strip>nav.home-pathways>a.quick-daily,
+html body #videos .video-categories button[aria-pressed="true"]{
+ background:linear-gradient(162deg,#edcf8d,#cf9e52)!important;
+ box-shadow:inset 0 1px 0 #fff0cb,inset 0 -3px 0 #80551b5e;
+ font-weight:760;
+}
+html body :is(#daily-messages,#videos,#posts) h2,
+html body :is(#visit,#prayer-info) h2{letter-spacing:-.025em;text-wrap:balance}
+html body #videos .video-thumb .video-play{box-shadow:inset 0 1px 0 #fff4d2,0 3px 9px #18100c50}
+@media(hover:hover){
+ html body :is(#home,main) :is(button:not(:disabled),a.button,a.directions-link,#pastor-call,select):hover,
+ html body #home .top nav a:hover,
+ html body main>.run-quick-strip>nav.home-pathways>a:hover{transform:translateY(-1px)}
+}
+html body :is(#home,main) :is(button:not(:disabled),a.button,a.directions-link,#pastor-call):active,
+html body #home .top nav a:active,
+html body main>.run-quick-strip>nav.home-pathways>a:active{transform:translateY(1px);filter:brightness(.96)}
+@media(prefers-reduced-motion:reduce){
+ html body :is(#home,main,footer) :is(button,a.button,a.directions-link,#pastor-call,select),
+ html body #home .top nav a,html body main>.run-quick-strip>nav.home-pathways>a{transition:none;transform:none!important}
+}
 </style></head><body><header id="home"><div class="top wrap"><a class="brand" href="#home"><span class="mark" aria-hidden="true">R</span><span>Glorious Revival Unto Nation</span></a><nav aria-label="Main navigation"><a href="#videos" data-i="videos">Videos</a><a href="#posts" data-i="posts">Posts</a><a href="#visit" data-i="visit">Visit</a><a href="./ask.html" id="ask-guide">Ask the church</a></nav><select id="language" aria-label="Website language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="ml">മലയാളം</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></div></header><main><section class="hero"><div class="wrap hero-layout"><div class="hero-copy"><img class="hero-logo hero-watermark" aria-hidden="true" src="./run-fellowship-logo.jpg" width="104" height="104" alt="" decoding="async"><h1>Glorious RUN<br>Fellowship Church</h1><div class="eyebrow" data-i="place">Madanayakahalli · Bengaluru</div><div class="hero-links"><a class="button" href="#visit" data-i="visit">Visit</a><a class="button quiet" href="#videos" data-i="videos">Videos</a></div></div></div></section><div class="run-quick-strip"><nav class="wrap home-pathways" aria-label="Quick links"><a class="quick-daily" href="#daily-messages">Daily Messages</a><a href="#videos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span data-i="videos">Videos</span></a><a href="#posts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 3h6m-6 3h4"/></svg><span data-i="posts">Posts</span></a><a href="#visit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i="visit">Visit</span></a></nav></div><div class="run-forest-catalogue"><div class="grid wrap main-content-grid"><section id="daily-messages" class="pane run-daily" lang="en" aria-labelledby="run-daily-title"><div class="run-daily-head"><h2 id="run-daily-title">Daily Messages</h2><time id="run-daily-date"></time></div><p class="run-daily-label">Bible verse of the day</p><blockquote id="run-daily-verse">The LORD is my shepherd; I shall lack nothing.</blockquote><p class="run-daily-source"><a id="run-daily-ref" href="https://ebible.org/engwebu/PSA023.htm#V1">Psalm 23:1</a><span id="run-daily-credit"> · World English Bible Updated</span></p></section><section class="pane" id="videos"><h2 data-i="videos">Videos</h2><p data-i="videoempty">Approved worship and sermon videos will appear here.</p></section><section class="pane" id="posts"><div class="editorial-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 3h6m-6 3h4"/></svg><h2 data-i="posts">Posts</h2></div><p data-i="postempty">Church news and announcements will appear here.</p><p id="example" hidden aria-live="polite"></p></section></div></div><div class="run-visit-scenic"><section id="visit" class="visit"><div class="wrap"><div class="editorial-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.3"/></svg><h2 data-i="visit">Visit</h2></div><div class="visit-panels"><div class="visit-location"><address class="address"><strong>Glorious Revival Center</strong><br>1st Cross Rd, Indraprastha Layout, Madanayakahalli, Madanayakanahalli, Karnataka 562162, India</address><a class="directions-link" id="directions-link" href="https://maps.app.goo.gl/NMbTM8tBLpGJKJ1v6" target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a><p class="hint" data-i="times">Worship times are yet to be confirmed.</p></div><div class="pastor-contact"><strong>Contact for more details</strong><br>Pastor Matthews P Jacob: <a href="tel:+919243411245"><bdi>+91 92434 11245</bdi></a><br><a id="pastor-call" href="tel:+919243411245" style="display:inline-flex;align-items:center;min-height:44px;font-weight:650">Call for prayer request</a></div></div></div></section><section id="prayer-info" class="wrap"><div class="prayer-demo"><div class="editorial-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.7-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.3-8 10-8 10z"/></svg><h2 id="prayer-title">Request prayer</h2></div><p id="prayer-note">Write your prayer request in WhatsApp and tap Send. This website does not save it.</p><a class="directions-link" id="prayer-whatsapp" href="https://wa.me/919243411245" target="_blank" rel="noopener noreferrer" aria-describedby="prayer-note">Message the pastor on WhatsApp</a></div></section></div></main><footer><div class="wrap footer-layout"><div class="footer-brand"><strong class="footer-church-name">Glorious RUN Fellowship Church</strong><p data-i="place">Madanayakahalli · Bengaluru</p></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#videos" data-i="videos">Videos</a><a href="#posts" data-i="posts">Posts</a><a href="#visit" data-i="visit">Visit</a></nav><small class="site-credit"><span class="footer-copyright">© 2026 steve Creations. All rights reserved.</span><span>Designed &amp; developed by Stephen</span></small></div></footer><script>
 const keys=['place','intro','videos','posts','visit','preview','videoempty','postempty','times','editor','editorhint','headline','try'];
 const labels={
