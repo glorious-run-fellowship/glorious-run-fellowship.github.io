@@ -1,0 +1,23 @@
+/* Visit landscape only; content cards and links stay unchanged. */
+html body main .run-visit-scenic{
+ background-color:#293829;
+ background-image:linear-gradient(90deg,#1726279c,#18262825),linear-gradient(0deg,#1520185c,transparent 70%),url('./run-visit-landscape.jpg');
+ background-size:cover;background-position:center 42%;background-repeat:no-repeat;
+ border-block-color:#cab58d;position:relative;isolation:isolate;overflow:hidden;
+}
+html body #visit.visit>.wrap>.editorial-heading{color:#fff3da;text-shadow:0 2px 8px #111b14b8}
+html body #visit.visit>.wrap>.editorial-heading h2{color:inherit}
+html body #visit.visit>.wrap>.editorial-heading svg{color:#f6d698;filter:drop-shadow(0 2px 4px #132014)}
+html body #visit.visit .visit-panels>*{box-shadow:0 10px 26px #111a1649}
+@media(max-width:700px){html body main .run-visit-scenic{background-position:64% center}}
+html body .run-visit-scenic::before{
+ content:"";position:absolute;z-index:0;pointer-events:none;top:50%;left:50%;
+ width:clamp(190px,30vw,370px);aspect-ratio:1;transform:translate(-50%,-50%);
+ background:url('./run-fellowship-logo.jpg') center/contain no-repeat;border-radius:50%;opacity:.22;
+}
+html body #visit.visit>.wrap{position:relative;z-index:1;padding-block:clamp(128px,16vw,210px) clamp(36px,6vw,72px)}
+@media(max-width:700px){html body .run-visit-scenic::before{top:45%;width:clamp(166px,55vw,270px)}html body #visit.visit>.wrap{padding-block:110px 36px}}
+html body main .run-visit-scenic #visit.visit{background:transparent;border:0}
+html body main .run-visit-scenic #prayer-info{position:relative;z-index:1;padding-top:0;padding-bottom:clamp(32px,6vw,72px)}
+html body .run-visit-scenic #visit.visit>.wrap{padding-block:clamp(64px,9vw,130px) clamp(32px,5vw,58px)}
+@media(max-width:700px){html body .run-visit-scenic #visit.visit>.wrap{padding-block:68px 30px}}
