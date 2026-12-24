@@ -143,7 +143,7 @@ header#home{box-shadow:0 1px 10px #1024370d}
 #videos .video-categories{max-width:none;margin:10px 0 8px;border-color:var(--frame);background:var(--nav-surface)}
 #videos .video-categories button{min-height:44px;color:var(--catalogue-ink)}
 #videos .video-categories button[aria-pressed=true]{color:var(--site-primary-ink,#fff);background:var(--site-primary,#142b42);border-color:transparent}
-#videos .channel-bar:has(input[type=search]):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:center;margin-block:0 13px;padding:6px;border:1px solid var(--frame);background:var(--nav-surface);color:var(--catalogue-ink);border-radius:12px}
+#videos .channel-bar.video-library-filters:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;margin-block:0 13px;padding:6px;border:1px solid var(--frame);background:var(--nav-surface);color:var(--catalogue-ink);border-radius:12px}
 #videos .channel-bar input,#videos .channel-bar select{color:var(--catalogue-ink);background-color:var(--nav-surface);border-color:var(--frame);min-width:0}
 #videos .channel-bar select{padding-inline-end:28px;max-width:180px}
 #videos .channel-bar [role=status]{font-size:.74rem;font-weight:700;white-space:nowrap}
@@ -171,7 +171,7 @@ header#home{box-shadow:0 1px 10px #1024370d}
  .home-pathways a{font-size:.73rem}
  .home-pathways a svg{width:15px;height:15px}
  .home-pathways a::after{display:none}
- #videos .channel-bar:has(input[type=search]):not([hidden]){grid-template-columns:minmax(0,1fr) auto}
+ #videos .channel-bar.video-library-filters:not([hidden]){grid-template-columns:minmax(0,1fr) auto}
  #videos .channel-bar input{grid-column:1/-1}
  #videos .channel-bar [role=status]{justify-self:end}
 }
@@ -248,6 +248,8 @@ const initialLang=new URLSearchParams(location.search).get('lang'); if(Object.ha
  function mountAutoSlides(){
   const row=section.querySelector('#church-video-row'),controls=section.querySelector('.video-slide-controls');
   if(!row||!controls)return false;
+  const search=section.querySelector('input[type="search"]');
+  if(search){search.parentElement.classList.add('video-library-filters');search.remove();}
   const pause=document.createElement('button'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const labels={en:['Pause slides','Start slides'],kn:['ಸ್ಲೈಡ್‌ಗಳನ್ನು ವಿರಾಮಗೊಳಿಸಿ','ಸ್ಲೈಡ್‌ಗಳನ್ನು ಪ್ರಾರಂಭಿಸಿ'],hi:['स्लाइड रोकें','स्लाइड शुरू करें'],ml:['സ്ലൈഡുകൾ നിർത്തുക','സ്ലൈഡുകൾ തുടങ്ങുക'],ta:['ஸ்லைடுகளை நிறுத்து','ஸ்லைடுகளைத் தொடங்கு'],te:['స్లైడ్‌లను ఆపండి','స్లైడ్‌లను ప్రారంభించండి']};
   pause.id='video-auto-slide-toggle';pause.type='button';pause.setAttribute('aria-controls',row.id);
