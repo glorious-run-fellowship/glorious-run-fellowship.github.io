@@ -242,4 +242,36 @@ function setLang(code){ document.documentElement.lang=code;document.querySelecto
 const initialLang=new URLSearchParams(location.search).get('lang'); if(Object.hasOwn(labels,initialLang)){langSelect.value=initialLang;setLang(initialLang);}langSelect.addEventListener('change',e=>setLang(e.target.value));
 </script><style>#videos .channel-grid.video-slide-row{grid-auto-columns:31.5%}@media(max-width:740px){#videos .channel-grid.video-slide-row{grid-auto-columns:47%}}@media(max-width:540px){#videos .channel-grid.video-slide-row{grid-auto-columns:82%}}</style><script type="importmap">{"imports":{"./channel-view.js":"./channel-view.js?v=a831aec"}}</script><script type="module" src="public.js"></script><script>{const prayerTexts={"en":["Request prayer","Write your prayer request in WhatsApp and tap Send. This website does not save it.","Message the pastor on WhatsApp"],"kn":["ಪ್ರಾರ್ಥನೆಗಾಗಿ ವಿನಂತಿ","ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು WhatsAppನಲ್ಲಿ ಬರೆದು Send ಒತ್ತಿ. ಈ ವೆಬ್‌ಸೈಟ್ ಅದನ್ನು ಉಳಿಸುವುದಿಲ್ಲ.","WhatsAppನಲ್ಲಿ ಪಾಸ್ಟರ್‌ಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ"],"hi":["प्रार्थना अनुरोध","अपना अनुरोध WhatsApp में लिखें और भेजें। यह वेबसाइट उसे सहेजती नहीं है।","WhatsApp पर पादरी को संदेश भेजें"],"ml":["പ്രാർത്ഥനയ്ക്ക് അപേക്ഷിക്കൂ","നിങ്ങളുടെ അപേക്ഷ WhatsApp-ൽ എഴുതി അയയ്ക്കുക. ഈ വെബ്‌സൈറ്റ് അത് സൂക്ഷിക്കില്ല.","WhatsApp-ൽ പാസ്റ്റർക്ക് സന്ദേശം അയയ്ക്കുക"],"ta":["ஜெபக் கோரிக்கை","உங்கள் கோரிக்கையை WhatsApp-ல் எழுதி அனுப்புங்கள். இந்த இணையதளம் அதைச் சேமிக்காது.","WhatsApp-ல் போதகருக்குச் செய்தி அனுப்புங்கள்"],"te":["ప్రార్థన అభ్యర్థన","మీ అభ్యర్థనను WhatsAppలో రాసి పంపండి. ఈ వెబ్‌సైట్ దాన్ని సేవ్ చేయదు.","WhatsAppలో పాస్టర్‌కు సందేశం పంపండి"]};const lang=document.getElementById('language');function renderPrayer(){const words=prayerTexts[lang.value]||prayerTexts.en;['prayer-title','prayer-note','prayer-whatsapp'].forEach((id,i)=>document.getElementById(id).textContent=words[i]);}lang.addEventListener('change',renderPrayer);renderPrayer();}</script><script>
 {const header=document.querySelector('#home');if(header){const close=()=>{const bell=header.querySelector('[aria-controls="website-update-notice"]');if(bell&&bell.getAttribute('aria-expanded')==='true')bell.click();};document.addEventListener('click',event=>{if(!header.contains(event.target))close();});document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});}}
+</script><script id="run-auto-video-slides">
+{
+ const section=document.getElementById('videos');
+ function mountAutoSlides(){
+  const row=section.querySelector('#church-video-row'),controls=section.querySelector('.video-slide-controls');
+  if(!row||!controls)return false;
+  const pause=document.createElement('button'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const labels={en:['Pause slides','Start slides'],kn:['ಸ್ಲೈಡ್‌ಗಳನ್ನು ವಿರಾಮಗೊಳಿಸಿ','ಸ್ಲೈಡ್‌ಗಳನ್ನು ಪ್ರಾರಂಭಿಸಿ'],hi:['स्लाइड रोकें','स्लाइड शुरू करें'],ml:['സ്ലൈഡുകൾ നിർത്തുക','സ്ലൈഡുകൾ തുടങ്ങുക'],ta:['ஸ்லைடுகளை நிறுத்து','ஸ்லைடுகளைத் தொடங்கு'],te:['స్లైడ్‌లను ఆపండి','స్లైడ్‌లను ప్రారంభించండి']};
+  pause.id='video-auto-slide-toggle';pause.type='button';pause.setAttribute('aria-controls',row.id);
+  let playing=!reduce.matches,visible=false;
+  const atEnd=()=>row.scrollLeft+row.clientWidth>=row.scrollWidth-3;
+  const title=()=>{pause.textContent=(labels[document.documentElement.lang]||labels.en)[playing?0:1];};
+  const stop=()=>{playing=false;title();};
+  title();controls.prepend(pause);
+  reduce.addEventListener('change',e=>{if(e.matches)stop();});
+  document.getElementById('language').addEventListener('change',title);
+  pause.addEventListener('click',()=>{if(playing){stop();return;}if(atEnd())row.scrollTo({left:0,behavior:'instant'});playing=true;title();});
+  controls.addEventListener('click',e=>{const button=e.target.closest('button');if(button&&button!==pause)stop();},true);
+  row.addEventListener('pointerdown',stop,{passive:true});row.addEventListener('wheel',stop,{passive:true});
+  row.addEventListener('focusin',stop);section.addEventListener('input',stop);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.32;},{threshold:[0,.32]}).observe(row);
+  setInterval(()=>{
+   if(!playing||!visible||document.hidden||row.matches(':hover')||section.querySelector('.church-player:not([hidden])'))return;
+   const first=row.firstElementChild,second=first?.nextElementSibling;
+   if(!second||row.scrollWidth<=row.clientWidth+3)return;
+   if(atEnd()){stop();return;}
+   row.scrollBy({left:second.offsetLeft-first.offsetLeft,behavior:reduce.matches?'instant':'smooth'});
+  },4800);
+  return true;
+ }
+ if(!mountAutoSlides()){const watcher=new MutationObserver(()=>{if(mountAutoSlides())watcher.disconnect();});watcher.observe(section,{childList:true,subtree:true});}
+}
 </script></body></html>
