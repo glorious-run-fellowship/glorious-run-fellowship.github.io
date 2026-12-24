@@ -31,6 +31,10 @@ function render(){
    section.querySelector('p').hidden=entries.length>0||(type==='video'&&allowedVideos(s).length>0);
    for(const e of entries){const card=document.createElement('article');card.className='dynamic-entry';const t=document.createElement('h3');t.textContent=e.title;card.append(t);
    if(e.body){const body=document.createElement('p');body.textContent=e.body;card.append(body);}
+   const picture=e.image;
+   if(typeof picture==='string'&&picture.length<=280000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(picture)){
+     const im=document.createElement('img');im.alt=e.title;im.loading='lazy';im.decoding='async';im.style.cssText='display:block;max-width:100%;height:auto;border-radius:12px;margin-top:.65rem';im.src=picture;card.append(im);
+   }
    section.append(card);}
  }
  const curated=doc.entries.filter(v=>v.type==='video'&&v.visible&&v.lang===language.value&&youtubeID(v.video)).map(v=>({id:youtubeID(v.video),title:v.title,body:v.body,kind:'curated',category:v.category}));
