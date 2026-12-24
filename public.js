@@ -11,7 +11,21 @@ function render(){
  const s=doc.settings;applyTheme(s);
  if(s.church){document.title=s.church;q('h1').textContent=s.church;}
  if(s.hours)q('[data-i=times]').textContent=s.hours;
- if(s.welcome[language.value])q('[data-i=intro]').textContent=s.welcome[language.value];
+ const welcome=typeof s.welcome?.[language.value]==='string'?s.welcome[language.value]:'';
+ const copy=q('.hero-copy')||q('.hero h1')?.parentElement;
+ let welcomeText=q('[data-i=intro]')||q('.approved-welcome');
+ if(!welcomeText&&copy&&welcome){
+  welcomeText=document.createElement('p');welcomeText.className='approved-welcome';
+  welcomeText.style.cssText='max-width:42ch;line-height:1.5;margin:1rem 0';
+  copy.querySelector('h1')?.after(welcomeText);
+ }
+ if(welcomeText){welcomeText.textContent=welcome;welcomeText.hidden=!welcome;if(welcome)welcomeText.style.setProperty('display','block','important');else welcomeText.style.removeProperty('display');}
+ const photo=s.publicHeroImage,hero=q('.hero');
+ if(hero){
+  const valid=typeof photo==='string'&&photo.length<=280000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(photo);
+  hero.style.backgroundImage=valid?'linear-gradient(90deg,rgba(9,23,37,.94),rgba(9,23,37,.62)),url("'+photo+'")':'';
+  hero.style.backgroundSize=valid?'cover':'';hero.style.backgroundPosition=valid?'center':'';
+ }
  const replace=(selector,value)=>{const n=q(selector);if(n)n.textContent=value||'';};
  replace('.brand small',s.subtitle);
  const address=q('address');address.replaceChildren();
@@ -21,7 +35,9 @@ function render(){
  const hex=color(s.primary,'#152438'),accent=color(s.accent,'#f0d1a0');
  root.style.setProperty('--site-primary',hex);root.style.setProperty('--site-primary-ink',contrasting(hex));
  root.style.setProperty('--accent',accent);root.style.setProperty('--accent-ink',contrasting(accent));
- const logo=q('.mark'),src=httpsUrl(s.logo)||channelLogo;
+ const image=s.logoImage;
+ const attached=typeof image==='string'&&image.length<=360000&&/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/.test(image)?image:'';
+ const logo=q('.mark'),src=attached||httpsUrl(s.logo)||channelLogo;
  const heroLogo=q('.hero-logo');if(heroLogo){if(heroLogo.getAttribute('src')!==src)heroLogo.src=src;heroLogo.referrerPolicy='no-referrer';}
  if(src){const im=document.createElement('img');im.alt='';im.width=42;im.height=42;im.referrerPolicy='no-referrer';im.src=src;logo.replaceChildren(im);}else logo.textContent='R';
  for(const type of ['post']){
