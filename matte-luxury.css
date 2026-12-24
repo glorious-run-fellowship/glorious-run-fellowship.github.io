@@ -1,0 +1,347 @@
+/* Full-page RUN public homepage overlay. Load last; no JS or content changes. */
+:root {
+  --ml-canvas:#f3efe7;
+  --ml-panel:#faf7f0;
+  --ml-muted:#5a5e61;
+  --ml-text:#202b36;
+  --ml-dark:var(--site-primary,#172331);
+  --ml-dark-ink:var(--site-primary-ink,#fbf7ee);
+  --ml-gold:var(--accent,#c9ad7c);
+  --ml-gold-ink:var(--accent-ink,#18222b);
+  --ml-line:#d6cabb;
+  --ml-visit:#e8e0d3;
+  --ml-footer:#121d27;
+  --ml-display:Georgia,"Times New Roman",serif;
+  --ml-space:clamp(36px,6.4vw,90px);
+}
+/* The owner-defined theme always wins over the preview's default palette. */
+html[data-custom-theme] {
+  --ml-canvas:var(--theme-background);
+  --ml-panel:var(--theme-surface);
+  --ml-muted:var(--theme-background-ink);
+  --ml-text:var(--theme-background-ink);
+  --ml-dark:var(--theme-header);
+  --ml-dark-ink:var(--theme-header-ink);
+  --ml-gold:var(--theme-button);
+  --ml-gold-ink:var(--theme-button-ink);
+  --ml-line:color-mix(in srgb,var(--theme-surface-ink) 24%,var(--theme-surface));
+  --ml-visit:var(--theme-visit);
+  --ml-footer:var(--theme-footer);
+}
+html body {
+  background:var(--ml-canvas);
+  color:var(--ml-text);
+  font-size:max(1rem,16px);
+  line-height:1.6;
+}
+header#home {
+  box-shadow:none;
+  border-bottom:1px solid var(--ml-line);
+}
+html:not([data-custom-theme]) header#home {background:var(--ml-panel);color:var(--ml-text);}
+.top {min-height:78px;gap:10px 20px;}
+.top .brand {
+  color:inherit;
+  font-family:var(--ml-display);
+  font-size:clamp(1rem,2vw,1.3rem);
+  font-weight:700;
+  letter-spacing:-.03em;
+  overflow-wrap:anywhere;
+}
+.top .mark,.top .mark img {width:42px;height:42px;}
+.top .mark {border:1px solid var(--ml-line);}
+.top nav a {
+  border-radius:6px;
+  font-size:.875rem;
+  font-weight:650;
+}
+.top nav a:hover {background:var(--ml-canvas);color:var(--ml-text);}
+.top select {
+  border:1px solid var(--ml-line);
+  background-color:var(--ml-panel);
+  color:var(--theme-surface-ink,var(--ml-text));
+  border-radius:6px;
+  max-width:100%;
+}
+#home .top nav button[aria-controls="website-update-notice"] {
+  background:var(--ml-canvas)!important;
+  color:var(--ml-text)!important;
+  box-shadow:inset 0 0 0 1px var(--ml-line);
+}
+#website-update-notice {
+  background:var(--ml-panel);
+  color:var(--theme-surface-ink,var(--ml-text));
+  border:1px solid var(--ml-line);
+  border-radius:10px;
+  box-shadow:0 9px 24px #10182024;
+}
+html body .hero {
+  background-color:var(--ml-dark);
+  /* Leave approved owner-uploaded background image and inline positioning intact. */
+  background-image:none;
+  color:var(--ml-dark-ink);
+  box-shadow:none;
+  border-bottom:1px solid color-mix(in srgb,var(--ml-dark-ink) 19%,var(--ml-dark));
+}
+html body .hero::before,html body .hero::after {display:none;}
+html body .hero .hero-layout {
+  min-height:0;
+  padding-block:clamp(54px,8.5vw,132px);
+  align-items:center;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  gap:clamp(24px,6vw,88px);
+}
+html body .hero h1 {
+  font-family:var(--ml-display);
+  font-size:clamp(2.65rem,7vw,6.6rem);
+  font-weight:500;
+  letter-spacing:-.058em;
+  line-height:.98;
+  max-width:13ch;
+  margin:0 0 .34em;
+  overflow-wrap:normal;
+}
+html body .hero .eyebrow {
+  background:transparent;
+  color:inherit;
+  border:0;
+  padding:0;
+  margin:0 0 clamp(20px,3vw,32px);
+  border-radius:0;
+  font-size:.875rem;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  opacity:.9;
+}
+html body .hero .eyebrow::before {display:none;}
+html body .hero .approved-welcome {color:inherit;opacity:.92;}
+html body .hero .hero-links {gap:12px;}
+html body .hero .button {
+  border-radius:5px;
+  min-height:48px;
+  padding-inline:clamp(14px,2.2vw,24px);
+  font-size:.9375rem;
+  line-height:1.2;
+}
+html body .hero .button[href="#visit"]::after {display:none;}
+html:not([data-custom-theme]) body .hero .button:not(.quiet) {background:var(--ml-gold);color:var(--ml-gold-ink);}
+html body .hero .button.quiet {
+  color:inherit;
+  border-color:color-mix(in srgb,currentColor 61%,transparent);
+  background:transparent;
+}
+html body .hero .button:hover {filter:none;}
+html body .hero .button:not(.quiet):hover {text-decoration:underline;text-underline-offset:3px;}
+html body .hero .button.quiet:hover {background:color-mix(in srgb,currentColor 10%,transparent);}
+html body .hero .hero-emblem {
+  --ml-arch-line:color-mix(in srgb,var(--ml-dark-ink) 29%,transparent);
+  width:min(100%,340px);
+  aspect-ratio:.87;
+  border-radius:52% 52% 9px 9px / 42% 42% 9px 9px;
+  border:1px solid var(--ml-arch-line);
+  background:color-mix(in srgb,var(--ml-dark) 91%,#fff);
+  box-shadow:none;
+  isolation:isolate;
+}
+html body .hero .hero-emblem::before {
+  inset:7%;
+  border-width:1px;
+  border-color:var(--ml-arch-line);
+  border-radius:inherit;
+}
+html body .hero .hero-emblem::after {display:none;}
+html body .hero .arch {
+  inset:6%;width:88%;height:88%;opacity:.62;filter:none;
+}
+html body .hero .hero-logo {
+  outline-color:var(--ml-arch-line);
+  outline-offset:7px;
+  filter:none;
+  box-shadow:none;
+  width:clamp(86px,13vw,145px);
+}
+html body .home-pathways {
+  gap:0;
+  margin-block:0;
+}
+html body .home-pathways a {
+  min-height:68px;
+  padding:12px clamp(8px,2vw,22px);
+  background:transparent;
+  border:0;
+  border-block-end:1px solid var(--ml-line);
+  color:var(--ml-text);
+  border-radius:0;
+  box-shadow:none;
+  line-height:1.25;
+  font-size:.9375rem;
+}
+html body .home-pathways a+a {border-inline-start:1px solid var(--ml-line);}
+html body .home-pathways a:hover {background:var(--ml-panel);}
+html body .home-pathways a::after {display:none;}
+html body .home-pathways a svg {
+  width:23px;height:23px;padding:2px;background:transparent;color:inherit;
+}
+html body .grid.main-content-grid {
+  padding-block:var(--ml-space);
+  gap:clamp(30px,5vw,72px);
+}
+html body :is(#videos,#posts,#visit,#prayer-info) h2 {
+  font-family:var(--ml-display);
+  font-size:clamp(2.15rem,5.4vw,4.1rem);
+  font-weight:500;
+  letter-spacing:-.052em;
+  line-height:1.03;
+}
+html body #videos>h2 {color:var(--ml-text);margin-bottom:1rem;}
+html body :is(#videos,#posts,#visit,#prayer-info) h2::after {display:none;}
+html body #videos .channel-library>h3 {
+  color:var(--ml-text);
+  font-size:.9rem;
+  font-weight:620;
+}
+html body #videos .channel-library>.channel-bar:first-of-type a {font-size:.875rem;color:var(--ml-muted);}
+html body #videos .video-categories {
+  border:0;
+  border-bottom:1px solid var(--ml-line);
+  border-radius:0;
+  background:none;
+  padding:0 0 8px;
+}
+html body #videos .video-categories button {
+  border-radius:5px;
+  color:var(--ml-text);
+  font-size:.9375rem;
+}
+html body #videos .video-categories button[aria-pressed="true"] {
+  background:var(--ml-dark);
+  color:var(--ml-dark-ink);
+  box-shadow:none;
+}
+html body #videos .channel-bar.video-library-filters:not([hidden]),
+html body #videos .channel-bar:has(input[type=search]):not([hidden]) {
+  border:0;
+  background:none;
+  padding:3px 0;
+  color:var(--ml-muted);
+}
+html body #videos .channel-bar :is(select,input,button),
+html body #videos .channel-library>button {
+  border-radius:5px;
+  border-color:var(--ml-line);
+}
+html body #videos .channel-bar :is(select,input),
+html body #videos .video-slide-controls button {
+  background:var(--ml-panel);
+  color:var(--theme-surface-ink,var(--ml-text));
+}
+html body #videos .video-slide-controls button:disabled {opacity:.6;}
+html body #videos .video-slide-controls {flex-wrap:wrap;}
+html body #videos .video-slide-controls button {font-size:.875rem;}
+html body #videos .channel-grid article {
+  background:var(--ml-panel);
+  color:var(--theme-surface-ink,var(--ml-text));
+  border-color:var(--ml-line);
+  border-radius:8px;
+  box-shadow:none;
+}
+html body #videos .channel-grid article h4 {font-size:clamp(.95rem,1.9vw,1.125rem);font-weight:650;}
+html body #videos .channel-grid article small {font-size:.75rem;}
+html body #videos .channel-grid .video-play {
+  box-shadow:none;
+  border-color:#fbf7eeaa;
+}
+html body #posts {
+  background:var(--ml-panel);
+  color:var(--theme-surface-ink,var(--ml-text));
+  border:1px solid var(--ml-line);
+  border-radius:8px;
+  box-shadow:none;
+  padding:clamp(20px,4vw,52px);
+}
+html body #posts>p:not([hidden]) {border-inline-start:0;padding:0;color:inherit;}
+html body #posts article {border-color:var(--ml-line);}
+html body .editorial-heading {
+  gap:13px;
+  color:inherit;
+}
+html body .editorial-heading svg {
+  border:0;
+  border-radius:0;
+  padding:1px;
+  height:27px;
+  width:27px;
+  opacity:.87;
+}
+html:not([data-custom-theme]) body .visit {background:var(--ml-visit);color:var(--ml-text);}
+html body .visit::before {display:none;}
+html body .visit {border-color:var(--ml-line);}
+html body .visit>.wrap {padding-block:var(--ml-space);}
+html body .visit .visit-panels {gap:clamp(10px,2vw,22px);}
+html body .visit :is(.visit-location,.pastor-contact) {
+  border:1px solid var(--ml-line);
+  border-radius:8px;
+  background:var(--ml-panel);
+  color:var(--theme-surface-ink,var(--ml-text));
+  padding:clamp(16px,3vw,34px);
+}
+html body :is(.directions-link,.visit .pastor-contact #pastor-call) {
+  border-radius:5px;
+  border-color:transparent;
+  background:var(--ml-gold);
+  color:var(--ml-gold-ink);
+  text-decoration:none;
+  font-weight:700;
+}
+html body :is(.directions-link,.visit .pastor-contact #pastor-call):hover {text-decoration:underline;text-underline-offset:3px;}
+html body #prayer-info {padding-block:var(--ml-space);}
+html body #prayer-info .prayer-demo {
+  background:var(--ml-panel);
+  color:var(--theme-surface-ink,var(--ml-text));
+  padding:clamp(20px,4vw,52px);
+  border-radius:8px;
+  border:1px solid var(--ml-line);
+  box-shadow:none;
+}
+html body #prayer-info .prayer-demo :is(.editorial-heading,p,h2) {color:inherit;}
+html body #prayer-info #prayer-whatsapp {margin-block-start:16px;}
+html body footer {border-top:0;padding-block:clamp(27px,5vw,58px);}
+html:not([data-custom-theme]) body footer {background:var(--ml-footer);color:var(--ml-dark-ink);}
+html body footer::before {display:none;}
+html body footer .footer-nav a {border-radius:4px;text-decoration:none;}
+html body footer .footer-nav a:hover {text-decoration:underline;text-underline-offset:3px;}
+html body footer .footer-church-name {font-weight:500;font-size:clamp(1.4rem,3.6vw,2.25rem);}
+html body footer .site-credit {opacity:.9;}
+html body :is(a,button,select,input):focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+html body .hero .button:focus-visible {outline-color:var(--ml-dark-ink);}
+html body #videos .video-thumb:focus-visible {outline-offset:-5px;outline-color:#fff;}
+html body :is(.visit-location,.pastor-contact,.prayer-demo) a:focus-visible {outline-color:var(--theme-surface-ink,var(--ml-text));}
+@media(max-width:680px) {
+  .top {min-height:0;gap:5px 10px;}
+  .top .brand {flex:1 1 50%;min-width:0;}
+  .top select {max-width:38%;}
+  .top nav {justify-content:flex-start;}
+  html body .hero .hero-layout {padding-block:40px 52px;grid-template-columns:minmax(0,1fr);gap:24px;}
+  html body .hero h1 {font-size:clamp(2.55rem,10vw,4.0rem);max-width:13ch;}
+  html body .hero .hero-emblem {
+    position:relative;
+    inset:auto;
+    width:min(51%,168px);
+    justify-self:start;
+    opacity:1;
+  }
+  html body .hero .hero-logo {width:48%;min-width:45px;outline-offset:4px;}
+  html body .home-pathways a {min-height:58px;font-size:.875rem;gap:4px;}
+  html body .home-pathways a svg {width:19px;height:19px;}
+}
+@media(max-width:360px) {
+  .top select {max-width:100%;}
+  html body .hero h1 {font-size:clamp(2.15rem,10.6vw,2.56rem);}
+  html body .home-pathways a {padding-inline:5px;overflow-wrap:anywhere;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto;}
+}
