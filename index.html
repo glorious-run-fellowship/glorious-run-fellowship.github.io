@@ -47,7 +47,61 @@ footer{background:#0d2438;padding:26px 0}
  .channel-grid{grid-template-columns:1fr}
  .church-player{margin-inline:calc(-1 * (clamp(16px,5vw,68px) + 17px));border-inline:0;border-radius:0}
 }
-</style></head><body><header id="home"><div class="top wrap"><a class="brand" href="#home"><span class="mark" aria-hidden="true">R</span><span>RUN Fellowship<small>Revival Unto Nation</small></span></a><nav aria-label="Main navigation"><a href="#videos" data-i="videos">Videos</a><a href="#posts" data-i="posts">Posts</a><a href="#visit" data-i="visit">Visit</a><a href="./ask.html" id="ask-guide">Ask the church</a></nav><select id="language" aria-label="Website language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="ml">മലയാളം</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></div></header><main><section class="hero"><svg class="arch" viewBox="0 0 380 430" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#e8c796" stop-opacity=".25"/><stop offset="1" stop-color="#e8c796" stop-opacity=".75"/></linearGradient></defs><path d="M32 405V190C32 100 98 40 190 12c92 28 158 88 158 178v215M66 405V193c0-71 52-121 124-146 72 25 124 75 124 146v212M105 405V207c0-58 40-94 85-115 45 21 85 57 85 115v198M190 172v135m-52-84h104M24 410h332" fill="none" stroke="url(#g)" stroke-width="2"/></svg><div class="wrap"><img class="hero-logo" src="./run-fellowship-logo.jpg" width="104" height="104" alt="" decoding="async"><div class="eyebrow" data-i="place">Madanayakahalli · Bengaluru</div><h1>Glorious RUN<br>Fellowship Church</h1><a class="button" href="#visit" data-i="visit">Visit</a><a class="button quiet" href="#videos" data-i="videos">Videos</a></div></section><div class="grid wrap main-content-grid"><section class="pane" id="posts"><h2 data-i="posts">Posts</h2><p data-i="postempty">Church news and announcements will appear here.</p><p id="example" hidden aria-live="polite"></p></section><section class="pane" id="videos"><h2 data-i="videos">Videos</h2><p data-i="videoempty">Approved worship and sermon videos will appear here.</p></section></div><section id="visit" class="visit"><div class="wrap"><h2 data-i="visit">Visit</h2><address class="address"><strong>Glorious Revival Center</strong><br>1st Cross Rd, Indraprastha Layout, Madanayakahalli, Madanayakanahalli, Karnataka 562162, India</address><a class="directions-link" id="directions-link" href="https://maps.app.goo.gl/NMbTM8tBLpGJKJ1v6" target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a><p class="hint" data-i="times">Worship times are yet to be confirmed.</p><div class="pastor-contact" style="width:fit-content;max-width:100%;margin-inline-start:auto;text-align:right;font-size:.875rem;line-height:1.55"><strong>Contact for more details</strong><br>Pastor: <a href="tel:+918123994669"><bdi>+91 81239 94669</bdi></a><br><a id="pastor-call" href="tel:+918123994669" style="display:inline-flex;align-items:center;min-height:44px;font-weight:650">Call for prayer request</a></div></div></section><section id="prayer-info" class="wrap"><div class="prayer-demo"><h2 id="prayer-title">Request prayer</h2><p id="prayer-note">Online prayer requests are not available yet.</p></div></section></main><footer><div class="wrap"><strong class="footer-church-name">Glorious RUN Fellowship Church</strong><small class="site-credit"><span class="footer-copyright">© 2026 steve Creations. All rights reserved.</span><span>Designed &amp; developed by Stephen</span></small></div></footer><script>
+</style><style id="homepage-refresh">/* Public homepage refresh */
+[hidden]{display:none!important}
+body{background:#f6f3ed}
+header{position:relative;z-index:5;background:#fffdf9;border-bottom:1px solid #e8e0d4}
+.top{min-height:76px;row-gap:4px}
+.top .brand{min-width:0;line-height:1.25;letter-spacing:-.02em}
+.top .brand small{margin-top:3px;letter-spacing:0}
+.top select{border:1px solid #d5cfc4;background-color:#f9f6ef;font-size:.86rem;font-weight:680}
+.top nav a{font-size:.92rem;white-space:nowrap}
+.top nav button[aria-controls="website-update-notice"]{background:#f5eddf!important;box-shadow:inset 0 0 0 1px #e4d8c4}
+.top nav button[aria-expanded="true"]{box-shadow:inset 0 0 0 2px #a5652b}
+#website-update-notice{position:absolute;z-index:6;inset-block-start:100%;inset-inline-end:max(14px,calc((100% - 1100px)/2));width:min(350px,calc(100% - 28px));margin:8px 0 0;padding:13px 16px;border:1px solid #dfd3c1;border-radius:14px;box-shadow:0 12px 34px #091b3250;font-size:.88rem;background:#fffdf9}
+#website-update-notice p{margin:0}
+.hero{isolation:isolate;background:radial-gradient(ellipse at 84% 25%,#c9934d35,transparent 58%),linear-gradient(113deg,#111f34 3%,#16344a 62%,#0c1b2e);color:#fff;box-shadow:inset 0 -1px #f3d39860}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#e3bf8380 .7px,transparent .9px) 0 0/15px 15px;mask-image:linear-gradient(100deg,transparent 30%,#000 95%);opacity:.32}
+.hero .wrap{padding-block:clamp(54px,8vw,106px)}
+.hero .arch{width:min(41vw,450px);inset:4% 7% auto auto;opacity:.77;filter:drop-shadow(0 0 12px #e8be7747)}
+.hero-logo{width:clamp(62px,9vw,92px);outline:1px solid #f3d39480;outline-offset:5px;margin:0 0 24px 5px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:5px 12px;border:1px solid #efd2a65e;border-radius:999px;background:#101e3066;color:#f7d5a0;letter-spacing:.10em;font-size:clamp(.66rem,1.4vw,.81rem)}
+.hero .eyebrow::before{content:"";inline-size:6px;block-size:6px;border-radius:50%;background:#f7c887;flex:none}
+.hero h1{font-size:clamp(2.15rem,6.9vw,5.5rem);line-height:1.03;max-width:13ch;letter-spacing:-.049em;text-wrap:balance;margin:.29em 0 .48em}
+.hero .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:92px;padding-inline:21px}
+.hero .button[href="#videos"]::before{content:"";inline-size:9px;block-size:11px;clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor}
+.hero .button[href="#visit"]::after{content:"↗";font-size:1.05em}
+.hero .quiet{background:#f4dfbd0c;border-color:#ead7b374}
+@media(hover:hover){.hero .button:hover{filter:brightness(1.1)}.hero .quiet:hover{background:#f4dfbd25}.top nav button:hover{filter:brightness(.94)}}
+.grid.main-content-grid{padding-block:clamp(22px,4vw,50px);gap:clamp(16px,3vw,30px)}
+.pane,.prayer-demo{border:1px solid #e5dacb;box-shadow:0 12px 30px #293d4410;border-radius:24px}
+.pane h2,.visit h2,.prayer-demo h2{letter-spacing:-.035em}
+.pane h2::after,.visit h2::after,.prayer-demo h2::after{width:42px;background:linear-gradient(90deg,#ae681e,#e8b871)}
+.channel-grid article{display:flex;flex-direction:column;padding:10px;border-color:#e9e0d4}
+.channel-grid article .channel-bar{margin-top:auto;margin-bottom:0}
+.channel-grid h4{font-size:.95rem;line-height:1.35;overflow-wrap:anywhere}
+.channel-grid article a{font-size:.82rem;color:#314c58;text-underline-offset:3px}
+.channel-grid .video-play{border-radius:999px;box-shadow:0 4px 16px #0006}
+.video-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;border:1px solid #e8dfd1;background:#f6f0e5;border-radius:14px;max-width:580px}
+.video-categories button{font-size:.90rem;line-height:1.3;border-color:transparent;background:transparent;overflow-wrap:anywhere}
+.video-categories button[aria-pressed="true"]{background:#172d42;color:white;box-shadow:0 2px 7px #0c1d3224}
+.visit{background:radial-gradient(ellipse at 92% 0%,#f4e6ca,transparent 65%),#eaf0ed;border-color:#e0e3d6}
+.pastor-contact{padding:13px 16px 2px;border-radius:14px;background:#fffdf9;border:1px solid #e5dacb}
+.pastor-contact a{text-underline-offset:3px}
+@media(max-width:680px){
+ .top{padding-block:10px 6px;column-gap:8px}
+ .top nav{gap:2px;justify-content:space-between;padding-top:2px}
+ .top nav a{font-size:clamp(.75rem,3.45vw,.875rem);padding-inline:clamp(5px,1.8vw,12px);white-space:normal}
+ .top select{max-width:38%;padding-inline-start:10px}
+ .hero .wrap{padding-block:42px 46px}
+ .hero .arch{width:66vw;right:-25%;opacity:.42;top:1%}
+ .hero h1{font-size:clamp(2.05rem,9.7vw,4rem)}
+ .pane,.prayer-demo{border-radius:19px}
+ .church-player{margin-inline:0;border:1px solid #cad6db;border-radius:13px}
+}
+@media(min-width:500px) and (max-width:680px){.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><link rel="stylesheet" href="./theme.css"></head><body><header id="home"><div class="top wrap"><a class="brand" href="#home"><span class="mark" aria-hidden="true">R</span><span>RUN Fellowship<small>Revival Unto Nation</small></span></a><nav aria-label="Main navigation"><a href="#videos" data-i="videos">Videos</a><a href="#posts" data-i="posts">Posts</a><a href="#visit" data-i="visit">Visit</a><a href="./ask.html" id="ask-guide">Ask the church</a></nav><select id="language" aria-label="Website language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="ml">മലയാളം</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></div></header><main><section class="hero"><svg class="arch" viewBox="0 0 380 430" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#e8c796" stop-opacity=".25"/><stop offset="1" stop-color="#e8c796" stop-opacity=".75"/></linearGradient></defs><path d="M32 405V190C32 100 98 40 190 12c92 28 158 88 158 178v215M66 405V193c0-71 52-121 124-146 72 25 124 75 124 146v212M105 405V207c0-58 40-94 85-115 45 21 85 57 85 115v198M190 172v135m-52-84h104M24 410h332" fill="none" stroke="url(#g)" stroke-width="2"/></svg><div class="wrap"><img class="hero-logo" src="./run-fellowship-logo.jpg" width="104" height="104" alt="" decoding="async"><div class="eyebrow" data-i="place">Madanayakahalli · Bengaluru</div><h1>Glorious RUN<br>Fellowship Church</h1><a class="button" href="#visit" data-i="visit">Visit</a><a class="button quiet" href="#videos" data-i="videos">Videos</a></div></section><div class="grid wrap main-content-grid"><section class="pane" id="videos"><h2 data-i="videos">Videos</h2><p data-i="videoempty">Approved worship and sermon videos will appear here.</p></section><section class="pane" id="posts"><h2 data-i="posts">Posts</h2><p data-i="postempty">Church news and announcements will appear here.</p><p id="example" hidden aria-live="polite"></p></section></div><section id="visit" class="visit"><div class="wrap"><h2 data-i="visit">Visit</h2><address class="address"><strong>Glorious Revival Center</strong><br>1st Cross Rd, Indraprastha Layout, Madanayakahalli, Madanayakanahalli, Karnataka 562162, India</address><a class="directions-link" id="directions-link" href="https://maps.app.goo.gl/NMbTM8tBLpGJKJ1v6" target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a><p class="hint" data-i="times">Worship times are yet to be confirmed.</p><div class="pastor-contact" style="width:fit-content;max-width:100%;margin-inline-start:auto;text-align:right;font-size:.875rem;line-height:1.55"><strong>Contact for more details</strong><br>Pastor: <a href="tel:+918123994669"><bdi>+91 81239 94669</bdi></a><br><a id="pastor-call" href="tel:+918123994669" style="display:inline-flex;align-items:center;min-height:44px;font-weight:650">Call for prayer request</a></div></div></section><section id="prayer-info" class="wrap"><div class="prayer-demo"><h2 id="prayer-title">Request prayer</h2><p id="prayer-note">Online prayer requests are not available yet.</p></div></section></main><footer><div class="wrap"><strong class="footer-church-name">Glorious RUN Fellowship Church</strong><small class="site-credit"><span class="footer-copyright">© 2026 steve Creations. All rights reserved.</span><span>Designed &amp; developed by Stephen</span></small></div></footer><script>
 const keys=['place','intro','videos','posts','visit','preview','videoempty','postempty','times','editor','editorhint','headline','try'];
 const labels={
 en:['Madanayakahalli · Bengaluru','Welcome. Explore worship videos and church updates, or find our address.','Videos','Posts','Visit','Private preview','Approved worship and sermon videos will appear here.','Church news and announcements will appear here.','Worship times are yet to be confirmed.','Try the post editor','Demo only. Nothing is saved or published.','Post title','Preview post'],
@@ -59,4 +113,6 @@ te:['మదనాయకనహళ్లి · బెంగళూరు','స్�
 const langSelect=document.querySelector('#language');const askGuide=document.querySelector('#ask-guide');const askLabels={en:'Ask the church',kn:'ಚರ್ಚ್‌ಗೆ ಕೇಳಿ',hi:'चर्च से पूछें',ml:'സഭയോട് ചോദിക്കൂ',ta:'சபையிடம் கேளுங்கள்',te:'చర్చిని అడగండి'};
 function setLang(code){ document.documentElement.lang=code;document.querySelectorAll('[data-i]').forEach(n=>n.textContent=labels[code][keys.indexOf(n.dataset.i)]);askGuide.textContent=askLabels[code];askGuide.href='./ask.html?lang='+encodeURIComponent(code); }
 const initialLang=new URLSearchParams(location.search).get('lang'); if(Object.hasOwn(labels,initialLang)){langSelect.value=initialLang;setLang(initialLang);}langSelect.addEventListener('change',e=>setLang(e.target.value));
-</script><script type="module" src="public.js"></script><script type="module" src="prayer-info.js"></script></body></html>
+</script><script type="module" src="public.js"></script><script type="module" src="prayer-info.js"></script><script>
+{const header=document.querySelector('#home');if(header){const close=()=>{const bell=header.querySelector('[aria-controls="website-update-notice"]');if(bell&&bell.getAttribute('aria-expanded')==='true')bell.click();};document.addEventListener('click',event=>{if(!header.contains(event.target))close();});document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});}}
+</script></body></html>

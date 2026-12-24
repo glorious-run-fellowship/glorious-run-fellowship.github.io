@@ -1,3 +1,4 @@
+import {applyTheme} from './theme.js';
 import {readStage} from './backend.js';
 import {mountChannel} from './channel-view.js';
 import {allowedVideos,channelLogo} from './church-channel.js';
@@ -7,7 +8,7 @@ const q=x=>document.querySelector(x), language=q('#language');
 const root=document.documentElement;
 const channelHost=document.createElement('div');channelHost.className='channel-library';q('#videos').append(channelHost);const renderChannel=mountChannel(channelHost);
 function render(){
- const s=doc.settings;
+ const s=doc.settings;applyTheme(s);
  if(s.church){document.title=s.church;q('h1').textContent=s.church;}
  if(s.hours)q('[data-i=times]').textContent=s.hours;
  if(s.welcome[language.value])q('[data-i=intro]').textContent=s.welcome[language.value];

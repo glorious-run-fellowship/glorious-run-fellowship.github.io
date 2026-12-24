@@ -1,0 +1,20 @@
+html[data-custom-theme] body{background:var(--theme-background);color:var(--theme-background-ink)}
+[data-custom-theme] .hero,[data-custom-theme] .owner-hero,[data-custom-theme] .church-player,[data-custom-theme] .video-categories button[aria-pressed="true"]{background:var(--theme-header);color:var(--theme-header-ink)}
+[data-custom-theme] .hero .eyebrow,[data-custom-theme] .hero p,[data-custom-theme] .owner-brand .eyebrow,[data-custom-theme] .owner-site-link{color:inherit}
+[data-custom-theme] .hero .eyebrow{background:transparent}
+[data-custom-theme] .hero .quiet{color:inherit;background:transparent;border-color:currentColor}
+[data-custom-theme] .hero .button:not(.quiet),[data-custom-theme] #publish,[data-custom-theme] .visit .directions-link,[data-custom-theme] .channel-library>button{background:var(--theme-button);color:var(--theme-button-ink);border-color:currentColor}
+[data-custom-theme] #publish small,[data-custom-theme] .church-player a{color:inherit}
+[data-custom-theme] header#home,[data-custom-theme] .pane,[data-custom-theme] .prayer-demo,[data-custom-theme] .pastor-contact,[data-custom-theme] .channel-grid article,[data-custom-theme] .video-categories,[data-custom-theme] .channel-note,[data-custom-theme] #website-update-notice,[data-custom-theme] fieldset,[data-custom-theme] #workspace,[data-custom-theme] .quick-links a,[data-custom-theme] .owner-actions,[data-custom-theme] .owner-account strong:not(:empty){background:var(--theme-surface);color:var(--theme-surface-ink)}
+[data-custom-theme] :is(.pane,.prayer-demo,.channel-grid,.channel-note,.quick-links,.owner-actions,fieldset,.top) :is(p,small,a:not(.directions-link),h2,legend){color:inherit}
+[data-custom-theme] .top nav a:hover,[data-custom-theme] .quick-links a:hover{background:var(--theme-background);color:var(--theme-background-ink)}
+[data-custom-theme] .visit{background:var(--theme-visit);color:var(--theme-visit-ink)}
+[data-custom-theme] .visit :is(.hint,h2){color:inherit}
+[data-custom-theme] footer{background:var(--theme-footer);color:var(--theme-footer-ink)}
+[data-custom-theme] #savedraft{background:var(--theme-header);color:var(--theme-header-ink)}
+[data-custom-theme] .arch{opacity:.28}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:4px 14px}
+.theme-grid label{min-width:0}
+.theme-sample{border:1px solid #a9bac6;border-radius:12px;margin:8px 0 14px;overflow:hidden}
+.theme-sample>*{display:block;padding:9px 12px}
+.theme-sample small{font-size:.8rem}
