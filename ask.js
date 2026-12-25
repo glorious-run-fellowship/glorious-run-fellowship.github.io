@@ -26,7 +26,7 @@ function render(){
  if(current)show(current.topic);
 }
 function show(topic){
- const t=copy[language],r=reply(topic,language,doc);if(topic==='videos'&&r.text===t.noVideos){const picks=allowedVideos(doc.settings).slice(0,3);if(picks.length)r.text=picks.map(v=>v.title).join(' · ');}current={topic,...r};
+ const t=copy[language],r=reply(topic,language,doc);if(topic==='address'&&window.RunLocale){r.text=['venue','address'].map(k=>window.RunLocale.sameDetail(k,doc.settings[k],language)).filter(Boolean).join(', ');}if(topic==='videos'&&r.text===t.noVideos){const picks=allowedVideos(doc.settings).slice(0,3);if(picks.length)r.text=picks.map(v=>window.RunLocale?.videoTitle(v.title,language)||v.title).join(' · ');}current={topic,...r};
  $('result').hidden=false;$('answer').textContent=r.text;
  $('section').hidden=!r.section;
  if(r.section){$('section').href='./?lang='+language+'#'+r.section;$('section').textContent=t[topic];}

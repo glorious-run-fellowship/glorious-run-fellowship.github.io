@@ -29,8 +29,8 @@ function render(){
  const replace=(selector,value)=>{const n=q(selector);if(n)n.textContent=value||'';};
  replace('.brand small',s.subtitle);
  const address=q('address');address.replaceChildren();
- if(s.venue){const name=document.createElement('strong');name.textContent=s.venue;address.append(name,document.createElement('br'));}
- address.append(document.createTextNode(s.address));
+ if(s.venue){const name=document.createElement('strong');name.textContent=window.RunLocale?.sameDetail('venue',s.venue,language.value)||s.venue;address.append(name,document.createElement('br'));}
+ address.append(document.createTextNode(window.RunLocale?.sameDetail('address',s.address,language.value)||s.address));
  const directions=q('#directions-link'),mapHref=mapsLink(s.mapUrl);if(directions){directions.hidden=!mapHref;if(mapHref)directions.href=mapHref;directions.textContent=({en:'Get directions on Google Maps',kn:'Google Maps ನಲ್ಲಿ ದಾರಿ ನೋಡಿ',ml:'Google Maps-ൽ വഴി കാണുക',ta:'Google Maps-ல் வழியைப் பாருங்கள்',te:'Google Mapsలో దారి చూడండి',hi:'Google Maps पर रास्ता देखें'})[language.value]||'Get directions on Google Maps';}
  const hex=color(s.primary,'#152438'),accent=color(s.accent,'#f0d1a0');
  root.style.setProperty('--site-primary',hex);root.style.setProperty('--site-primary-ink',contrasting(hex));
