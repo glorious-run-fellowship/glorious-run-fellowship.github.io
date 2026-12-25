@@ -368,7 +368,7 @@ html body footer{background:var(--majesty-footer);color:var(--majesty-footer-ink
 </style><style id="run-majesty-refresh-fix">
 /* Use the same dark canvas before and after loading the published content. */
 html:not([data-custom-theme]),html:not([data-custom-theme]) body{background-color:#100d0a}
-html body header#home{background:var(--majesty-header);color:var(--majesty-header-ink)}
+html:not([data-custom-theme]) body header#home,html[data-custom-theme] body header#home{background:var(--majesty-header);color:var(--majesty-header-ink)}
 html body header#home .top .brand{color:var(--majesty-header-ink)}
 html body #videos .channel-library>.channel-bar:first-of-type a,
 html body #videos .channel-library .channel-bar [role="status"],
