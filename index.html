@@ -436,17 +436,17 @@ const initialLang=new URLSearchParams(location.search).get('lang'); if(Object.ha
  }
  if(!mountAutoSlides()){const watcher=new MutationObserver(()=>{if(mountAutoSlides())watcher.disconnect();});watcher.observe(section,{childList:true,subtree:true});}
 }
-</script><script type="module" src="./run-push-client.js"></script><script id="run-daily-download-script">
+</script><script type="module" src="./run-push-client.js"></script><script id="run-daily-image-actions">
 {
- const button=document.getElementById('run-daily-download');
- const status=document.getElementById('run-daily-download-status');
- button.addEventListener('click',()=>{
-  status.hidden=true;
-  try{
-   const date=document.getElementById('run-daily-date');
-   const message=document.getElementById('run-daily-verse').textContent.trim();
-   const source=document.querySelector('#daily-messages .run-daily-source').textContent.trim();
-   if(!message||!date.dateTime)throw Error('Wait for the Daily Message to finish loading, then try again.');
+ const card=document.getElementById('daily-messages');
+ const date=card.querySelector('#run-daily-date');
+ const status=card.querySelector('#run-daily-download-status');
+ const announce=text=>{status.hidden=!text;status.textContent=text;};
+ function buildImage(){
+   const day=date.getAttribute('datetime');
+   const message=card.querySelector('#run-daily-verse').textContent.trim();
+   const source=card.querySelector('.run-daily-source').textContent.trim();
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(day||'')||!message)throw Error('Wait for the Daily Message to load, then try again.');
    const canvas=document.createElement('canvas'),width=1080,pad=96,bodySize=53,lineHeight=76;
    canvas.width=width;const ctx=canvas.getContext('2d');
    if(!ctx)throw Error('Image download is unavailable in this browser.');
@@ -484,36 +484,37 @@ const initialLang=new URLSearchParams(location.search).get('lang'); if(Object.ha
    bodyLines.forEach((line,i)=>text(line,bodyTop+i*lineHeight,bodyFont,'#fff2d8'));
    sourceLines.forEach((line,i)=>text(line,bodyTop+bodyLines.length*lineHeight+10+i*44,sourceFont,'#e4ca9a'));
    text('Glorious RUN Fellowship Church',canvas.height-79,'27px system-ui, sans-serif','#e4ca9a');
-   const url=canvas.toDataURL('image/png');
-   if(!url.startsWith('data:image/png;base64,'))throw Error('Could not prepare this image.');
+   const url=canvas.toDataURL('image/png'),prefix='data:image/png;base64,';
+   if(!url.startsWith(prefix))throw Error('Could not prepare the message image.');
+   const binary=atob(url.slice(prefix.length));
+   const bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
+   return new File([bytes],'run-daily-message-'+day+'.png',{type:'image/png'});
+ }
+ function download(file){
    const link=document.createElement('a');
-   link.href=url;link.download='run-daily-message-'+date.dateTime+'.png';
+   const url=URL.createObjectURL(file);
+   link.href=url;link.download=file.name;
    document.body.append(link);link.click();link.remove();
-  }catch{
-   status.textContent='Could not download the message. Please try again after the message loads.';status.hidden=false;
-  }
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }
+ card.querySelector('#run-daily-download').addEventListener('click',()=>{
+   announce('');
+   try{download(buildImage());}
+   catch(error){announce(error.message||'Could not download the image.');}
  });
-}
-</script><script id="run-daily-share-script">
-{
- const card=document.querySelector('#daily-messages');
- const button=document.getElementById('run-daily-share');
- const status=document.getElementById('run-daily-download-status');
- button.addEventListener('click',()=>{
-  const day=card.querySelector('time');
-  const message=card.querySelector('blockquote').textContent.trim();
-  if(!day.getAttribute('datetime')||!message){
-   status.textContent='Please wait for the Daily Message to load, then try sharing again.';
-   status.hidden=false;
-   return;
-  }
-  status.hidden=true;
-  const source=card.querySelector('.run-daily-source').textContent.trim();
-  const text=['Daily Message · Glorious RUN Fellowship Church',day.textContent.trim(),message,source,'https://glorious-run-fellowship.github.io/#daily-messages'].filter(Boolean).join('\n\n');
-  const link=document.createElement('a');
-  link.target='_blank';link.rel='noopener noreferrer';
-  link.href='https://wa.me/?text='+encodeURIComponent(text);
-  document.body.append(link);link.click();link.remove();
+ card.querySelector('#run-daily-share').addEventListener('click',async()=>{
+   announce('');
+   let file;
+   try{file=buildImage();}
+   catch(error){announce(error.message||'Could not prepare the image.');return;}
+   const data={files:[file]};
+   if(typeof navigator.share!=='function'||typeof navigator.canShare!=='function'||!navigator.canShare(data)){
+     try{download(file);announce('If WhatsApp did not open, attach the PNG from Downloads in WhatsApp.');}
+     catch{announce('This browser cannot share images directly. Use Download message, then attach it in WhatsApp.');}
+     return;
+   }
+   try{await navigator.share(data);}
+   catch(error){if(error.name!=='AbortError')announce('Could not share the image directly. Use Download message, then attach it in WhatsApp.');}
  });
 }
 </script></body></html>
