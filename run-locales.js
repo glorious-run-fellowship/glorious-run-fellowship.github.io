@@ -28,6 +28,26 @@ window.RunLocale=(()=>{
    }
    return filmTitles[stem][pos]+(tail?', '+tail:'');
  }
+ const meetingCopy={"en":["Weekly Meetings","All times in Bengaluru (IST)","Wednesday Night Prayer","Friday Fasting Prayer","Sunday Morning Service (Malayalam & Kannada)","Sunday Evening Service (Kannada & English)","Thursday"],"kn":["ವಾರದ ಕೂಟಗಳು","ಎಲ್ಲ ಸಮಯಗಳು ಬೆಂಗಳೂರು ಸಮಯದ ಪ್ರಕಾರ (IST)","ಬುಧವಾರ ರಾತ್ರಿ ಪ್ರಾರ್ಥನೆ","ಶುಕ್ರವಾರ ಉಪವಾಸ ಪ್ರಾರ್ಥನೆ","ಭಾನುವಾರ ಬೆಳಗಿನ ಆರಾಧನೆ (ಮಲಯಾಳಂ ಮತ್ತು ಕನ್ನಡ)","ಭಾನುವಾರ ಸಂಜೆಯ ಆರಾಧನೆ (ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್)","ಗುರುವಾರ"],"hi":["साप्ताहिक सभाएँ","सभी समय बेंगलुरु के हैं (IST)","बुधवार रात की प्रार्थना","शुक्रवार उपवास प्रार्थना","रविवार सुबह की आराधना (मलयालम और कन्नड़)","रविवार शाम की आराधना (कन्नड़ और अंग्रेज़ी)","गुरुवार"],"ml":["ആഴ്ചതോറുമുള്ള യോഗങ്ങൾ","എല്ലാ സമയവും ബെംഗളൂരു സമയം (IST)","ബുധനാഴ്ച രാത്രി പ്രാർത്ഥന","വെള്ളിയാഴ്ച ഉപവാസ പ്രാർത്ഥന","ഞായറാഴ്ച പ്രഭാത ആരാധന (മലയാളവും കന്നഡയും)","ഞായറാഴ്ച സായാഹ്ന ആരാധന (കന്നഡയും ഇംഗ്ലീഷും)","വ്യാഴാഴ്ച"],"ta":["வாராந்திரக் கூட்டங்கள்","அனைத்து நேரங்களும் பெங்களூரு நேரம் (IST)","புதன் இரவு ஜெபம்","வெள்ளி உபவாச ஜெபம்","ஞாயிறு காலை ஆராதனை (மலையாளம் மற்றும் கன்னடம்)","ஞாயிறு மாலை ஆராதனை (கன்னடம் மற்றும் ஆங்கிலம்)","வியாழன்"],"te":["వారపు కూడికలు","అన్ని సమయాలు బెంగళూరు సమయం (IST)","బుధవారం రాత్రి ప్రార్థన","శుక్రవారం ఉపవాస ప్రార్థన","ఆదివారం ఉదయ ఆరాధన (మలయాళం, కన్నడ)","ఆదివారం సాయంత్ర ఆరాధన (కన్నడ, ఆంగ్లం)","గురువారం"]};
+ const meetingTimes=[[21,30,0,30],[9,30,12,0],[9,0,12,0],[17,30,19,0]];
+ const meetingNames=["Wednesday Night Prayer","Friday Fasting Prayer","Sunday Morning Service (Malayalam & Kannada)","Sunday Evening Service (Kannada & English)"];
+ const nextDay=' (Thursday)';
+ for(const [code,strings] of Object.entries(meetingCopy)){
+   UI[code].weeklyMeetings=strings[0];UI[code].meetingTimezone=strings[1];
+ }
+ function meetingRows(value,code=current()){
+   const words=meetingCopy[code]||meetingCopy.en;
+   const format=new Intl.DateTimeFormat((meetingCopy[code]?code:'en')+'-IN',{timeZone:'UTC',hour:'numeric',minute:'2-digit',hour12:true});
+   const time=(h,m)=>format.format(new Date(Date.UTC(2000,0,1,h,m)));
+   return String(value||'').split(/[|\n]+/).map(s=>s.trim()).filter(Boolean).map(line=>{
+     const split=line.indexOf(': '),name=split>0?line.slice(0,split):line,when=split>0?line.slice(split+2):'';
+     const i=meetingNames.indexOf(name);
+     if(i<0||code==='en')return {name,when};
+     const [h1,m1,h2,m2]=meetingTimes[i], timeName=when.replace(/\u2013/g,'-').toLowerCase();
+     const enTime={"Wednesday Night Prayer":"9:30 pm-12:30 am (thursday)","Friday Fasting Prayer":"9:30 am-12:00 pm","Sunday Morning Service (Malayalam & Kannada)":"9:00 am-12:00 pm","Sunday Evening Service (Kannada & English)":"5:30 pm-7:00 pm"}[name];
+     return {name:words[i+2],when:timeName===enTime?time(h1,m1)+'–'+time(h2,m2)+(i===0?' ('+words[6]+')':''):when.replace(nextDay,' ('+words[6]+')')};
+   });
+ }
  const key='run-public-language-v1', languages=Object.keys(UI);
  const valid=code=>typeof code==='string'&&languages.includes(code);
  const current=()=>valid(document.documentElement.lang)?document.documentElement.lang:'en';
@@ -40,5 +60,5 @@ window.RunLocale=(()=>{
    for(const n of document.querySelectorAll('[data-l]'))n.textContent=t(n.dataset.l,lang);
    for(const n of document.querySelectorAll('[data-l-aria]'))n.setAttribute('aria-label',t(n.dataset.lAria,lang));
  }
- return {valid,current,t,initial,save,church,apply,verses,sameDetail,videoTitle};
+ return {valid,current,t,initial,save,church,apply,verses,sameDetail,videoTitle,meetingRows};
 })();

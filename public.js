@@ -10,7 +10,16 @@ const channelHost=document.createElement('div');channelHost.className='channel-l
 function render(){
  const s=doc.settings;applyTheme(s);
  if(s.church){const name=window.RunLocale?.church(s.church,language.value)||s.church;document.title=name;q('h1').textContent=name;}
- if(s.hours)q('[data-i=times]').textContent=s.hours;
+ const meetings=q('#weekly-meetings'),fallbackHours=q('[data-i=times]');
+ const sessionHours=window.RunLocale?.meetingRows(s.hours,language.value)||[];
+ if(meetings){
+  meetings.hidden=!sessionHours.length;fallbackHours.hidden=Boolean(sessionHours.length);
+  q('#weekly-meetings-list').replaceChildren(...sessionHours.map(({name,when})=>{
+   const li=document.createElement('li'),title=document.createElement('strong');title.textContent=name;li.append(title);
+   if(when){const time=document.createElement('span');time.textContent=when;li.append(time);}
+   return li;
+  }));
+ }else if(s.hours)fallbackHours.textContent=s.hours;
  const welcome=typeof s.welcome?.[language.value]==='string'?s.welcome[language.value]:'';
  const copy=q('.hero-copy')||q('.hero h1')?.parentElement;
  let welcomeText=q('[data-i=intro]')||q('.approved-welcome');
