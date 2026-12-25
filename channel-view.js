@@ -77,12 +77,12 @@ export function mountChannel(host){
    play.onclick=async()=>{
     const heading=el('h4',v.title),tools=el('div');
     if(v.file){
-     const load=el('p','Loading video…');player.replaceChildren(heading,load);player.hidden=false;heading.tabIndex=-1;heading.focus();player.scrollIntoView({block:'nearest'});
+     const load=el('p',window.RunLocale?.t('videoLoading',language)||'Loading video…');player.replaceChildren(heading,load);player.hidden=false;heading.tabIndex=-1;heading.focus();player.scrollIntoView({block:'nearest'});
      try{const src=await signedPublishedVideo(v.file);if(!load.isConnected)return;
       const filePlayer=el('video');filePlayer.controls=true;filePlayer.playsInline=true;filePlayer.preload='metadata';filePlayer.src=src;filePlayer.style.cssText='display:block;width:100%;max-height:70vh;background:#102330;border-radius:8px';
-      filePlayer.addEventListener('error',()=>{if(filePlayer.isConnected)filePlayer.replaceWith(el('p','This video could not be played.'));},{once:true});
+      filePlayer.addEventListener('error',()=>{if(filePlayer.isConnected)filePlayer.replaceWith(el('p',window.RunLocale?.t('videoError',language)||'This video could not be played.'));},{once:true});
       load.replaceWith(filePlayer);
-     }catch{if(load.isConnected)load.textContent='This video is unavailable. Try again later.';}
+     }catch{if(load.isConnected)load.textContent=window.RunLocale?.t('videoUnavailable',language)||'This video is unavailable. Try again later.';}
      return;
     }
     tools.className='player-actions';

@@ -4,17 +4,18 @@ import {loadDoc} from './model.js';
 import {copy,locale,topics,detect,reply} from './guide-data.js';
 const $=id=>document.getElementById(id);
 const byId={heading:'heading',intro:'intro',prompt:'prompt',ask:'send',mic:'mic',speak:'speak',home:'home'};
-const defaultLanguage=new URLSearchParams(location.search).get('lang');
+const defaultLanguage=window.RunLocale?.initial()||new URLSearchParams(location.search).get('lang');
 let language=Object.hasOwn(copy,defaultLanguage)?defaultLanguage:'en',doc=loadDoc(null),current=null,recognition=null;
 const recognitionClass=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition;
 const canSpeak=!!(globalThis.speechSynthesis&&globalThis.SpeechSynthesisUtterance);
 function render(){
  const t=copy[language];
  document.documentElement.lang=language;
+ window.RunLocale?.apply(language);
  document.title=t.heading;
  $('language').value=language;
  for(const [name,id] of Object.entries(byId))$(id).textContent=(name==='home'?'← ':'')+t[name];
- $('language').setAttribute('aria-label',Object.keys(copy).map(x=>copy[x].heading).join(' / '));
+ $('language').setAttribute('aria-label',window.RunLocale?.t('language',language)||'Website language');
  $('home').href='./?lang='+language;
  $('voice-note').textContent=recognitionClass?t.privacy:t.unavailable;
  $('mic').disabled=!recognitionClass;
@@ -33,7 +34,7 @@ function show(topic){
 $('language').onchange=(event)=>{
  recognition?.abort();
  globalThis.speechSynthesis?.cancel();current=null;$('result').hidden=true;$('question').value='';$('voice-status').textContent='';
- language=event.target.value;render();
+ language=event.target.value;window.RunLocale?.save(language);render();
 };
 $('ask').onsubmit=(e)=>{e.preventDefault();show(detect($('question').value));};
 $('mic').onclick=()=>{

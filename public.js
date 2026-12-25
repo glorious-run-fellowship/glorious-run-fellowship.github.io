@@ -9,7 +9,7 @@ const root=document.documentElement;
 const channelHost=document.createElement('div');channelHost.className='channel-library';q('#videos').append(channelHost);const renderChannel=mountChannel(channelHost);
 function render(){
  const s=doc.settings;applyTheme(s);
- if(s.church){document.title=s.church;q('h1').textContent=s.church;}
+ if(s.church){const name=window.RunLocale?.church(s.church,language.value)||s.church;document.title=name;q('h1').textContent=name;}
  if(s.hours)q('[data-i=times]').textContent=s.hours;
  const welcome=typeof s.welcome?.[language.value]==='string'?s.welcome[language.value]:'';
  const copy=q('.hero-copy')||q('.hero h1')?.parentElement;
