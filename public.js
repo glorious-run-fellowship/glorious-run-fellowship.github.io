@@ -31,7 +31,7 @@ function findNextMeeting(value, now=Date.now(), special=null){
   const days=(day-local.getUTCDay()+7)%7;
   let starts=localMidnight+days*dayMs+(hours*60+Number(match[3]||0))*60_000-bengaluruOffset;
   if(starts<=now)starts+=7*dayMs;
-  const changed=Boolean(special&&starts===special.regular&&/^Sundays+Evenings+Service/i.test(line));
+  const changed=Boolean(special&&starts===special.regular&&/^Sunday +Evening +Service(?: |:|[(])/i.test(line));
   if(changed)starts=special.starts>now?special.starts:starts+7*dayMs;
   if(!next||starts<next.starts)next={index,starts,changed:changed&&starts===special.starts};
  }
