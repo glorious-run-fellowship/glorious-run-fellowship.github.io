@@ -17,27 +17,37 @@ const dec27Evening={
  ends:Date.parse('2026-12-27T19:00:00+05:30')
 };
 const specialMeetingLabels={en:'Evening service time change',kn:'ಸಂಜೆಯ ಆರಾಧನೆಯ ಸಮಯ ಬದಲಾವಣೆ',hi:'शाम की आराधना के समय में बदलाव',ml:'സായാഹ്ന ആരാധനയുടെ സമയമാറ്റം',ta:'மாலை ஆராதனை நேர மாற்றம்',te:'సాయంత్ర ఆరాధన సమయ మార్పు'};
-let nextMeetingRows=[];
-function findNextMeeting(value, now=Date.now(), special=null){
+const ongoingMeetingLabels={en:'Ongoing Meeting',kn:'ನಡೆಯುತ್ತಿರುವ ಕೂಟ',hi:'चल रही सभा',ml:'നടന്നുകൊണ്ടിരിക്കുന്ന യോഗം',ta:'நடைபெறும் கூட்டம்',te:'కొనసాగుతున్న కూడిక'};
+let nextMeetingRows=[], meetingTimer;
+function findMeetingStatus(value, now=Date.now(), special=null){
  const local=new Date(now+bengaluruOffset);
- const localMidnight=Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),local.getUTCDate());
+ const midnight=Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),local.getUTCDate())-bengaluruOffset;
  const lines=String(value||'').split(/[|\n]+/).map(s=>s.trim()).filter(Boolean);
- let next=null;
+ const minuteOfDay=(hour,minute,half)=>Number(hour)%12*60+Number(minute||0)+(half.toLowerCase()==='pm'?720:0);
+ let ongoing=null,next=null;
  for(const [index,line] of lines.entries()){
-  const match=line.match(/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)\b[^:]*:\s*(\d{1,2})(?::([0-5]\d))?\s*([ap]m)\b/i);
+  const match=line.match(/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)\b[^:]*:\s*(\d{1,2})(?::([0-5]\d))?\s*([ap]m)\b(?:\s*(?:[-–—]|\bto\b)\s*(\d{1,2})(?::([0-5]\d))?\s*([ap]m)\b)?/i);
   if(!match||+match[2]<1||+match[2]>12)continue;
   const day=weekdays.indexOf(match[1].toLowerCase());
-  const hours=+match[2]%12+(match[4].toLowerCase()==='pm'?12:0);
+  const first=minuteOfDay(match[2],match[3],match[4]);
+  const last=match[5]&&+match[5]>=1&&+match[5]<=12?minuteOfDay(match[5],match[6],match[7]):null;
+  const duration=last===null?0:((last-first+1440)%1440)*60_000;
   const days=(day-local.getUTCDay()+7)%7;
-  let starts=localMidnight+days*dayMs+(hours*60+Number(match[3]||0))*60_000-bengaluruOffset;
-  if(starts<=now)starts+=7*dayMs;
-  const changed=Boolean(special&&starts===special.regular&&/^Sunday +Evening +Service(?: |:|[(])/i.test(line));
-  if(changed)starts=special.starts>now?special.starts:starts+7*dayMs;
-  if(!next||starts<next.starts)next={index,starts,changed:changed&&starts===special.starts};
+  for(const weekOffset of [-7,0,7]){
+   const regular=midnight+(days+weekOffset)*dayMs+first*60_000;
+   const changed=Boolean(special&&regular===special.regular&&/^Sunday +Evening +Service(?: |:|[(])/i.test(line));
+   const starts=changed?special.starts:regular, ends=changed?special.ends:regular+duration;
+   if(starts<=now&&now<ends){
+    if(!ongoing||starts>ongoing.starts)ongoing={index,starts,ends,changed,ongoing:true};
+   }else if(starts>now&&(!next||starts<next.starts)){
+    next={index,starts,ends,changed,ongoing:false};
+   }
+  }
  }
- return next;
+ return {meeting:ongoing||next,refreshAt:Math.min(ongoing?.ends??Infinity,next?.starts??Infinity)};
 }
 function showNextMeeting(){
+ clearTimeout(meetingTimer);
  const card=q('#run-next-meeting');
  if(!card)return;
  const now=Date.now(), lang=language.value;
@@ -54,12 +64,16 @@ function showNextMeeting(){
  const specialTime=special?timeFormat.formatRange(special.starts,special.ends):'';
  notice.hidden=!special||now>=special.ends;
  notice.textContent=notice.hidden?'':(specialMeetingLabels[lang]||specialMeetingLabels.en)+': '+dateFormat.format(special.starts)+' · '+specialTime+' IST';
- const next=findNextMeeting(doc.settings.hours,now,special), row=next&&nextMeetingRows[next.index];
+ const {meeting:next,refreshAt}=findMeetingStatus(doc.settings.hours,now,special);
+ if(Number.isFinite(refreshAt))meetingTimer=setTimeout(showNextMeeting,Math.min(60_000,Math.max(1,refreshAt-now)));
+ const row=next&&nextMeetingRows[next.index];
  card.hidden=!row;
  if(!row)return;
  const date=new Date(next.starts);
  const dateLabel=dateFormat.format(date);
- q('#run-next-meeting-label').textContent=nextMeetingLabels[lang]||nextMeetingLabels.en;
+ const labels=next.ongoing?ongoingMeetingLabels:nextMeetingLabels;
+ q('#run-next-meeting-label').textContent=labels[lang]||labels.en;
+ card.style.borderLeftColor=next.ongoing?'#38764d':'';
  q('#run-next-meeting-name').textContent=row.name;
  const time=q('#run-next-meeting-date');
  time.dateTime=date.toISOString();
@@ -131,7 +145,6 @@ function render(){
 (function setup(){
  const tags=q('main').querySelectorAll('.tag');tags.forEach(t=>t.hidden=true);
  language.addEventListener('change',render);
- setInterval(showNextMeeting,30_000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)showNextMeeting();});
 })();
 render();
